@@ -25,4 +25,4 @@ related to traffic safety like hazards, road works
 # Message handling
 
 ## Known headers
-See 
+See [known headers](https://github.com/NordicWayInterchange/interchange/wiki/Known-headers)
