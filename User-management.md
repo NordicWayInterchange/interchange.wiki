@@ -12,6 +12,7 @@ Must be lightweight, and a lookup of a user must perform well. Can be queried fr
 |mobile phone number| used to distribute password|
 
 Optional fields
+
 |Field| description|
 |----| ----|
 |out queue name| the queue name where messages to the nordic way partner is sent|
