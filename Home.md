@@ -18,6 +18,8 @@ related to traffic safety like hazards, road works
 
 ## Additional requirements
 
+See [non-functional requirements](https://github.com/NordicWayInterchange/interchange/wiki/Non-functional-requirements)
+
 # User management
 
 # Endpoints
