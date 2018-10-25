@@ -7,6 +7,7 @@
 |how |The type of data contained in the body of this message. I NordicWay, this property should be set to “datex2”.| |String|
 |when |Timestamp of the message.| | What format is the timestamp ? xml iso|
 |where1 |The code for the country that the incident occurred in. The codes used are in the same format as the country section in the datex message, i.e. ISO alpha-2|
+|ttl| If “ttl” is absent, it is set to 86400000 milliseconds (1 day) and if greater than 691200000 milliseconds (8 days), it is set to 691200000 milliseconds.| | long|
 |JMSXUserID|   | x| String|
 
 1. The fields *lat* and *lon* are used by the Interchange for doing filtering based on the geographical location of the incident. These values should be as precise as possible, but it is not required to exactly match the actual location, since incidents can be relevant for a larger area. The value can be obtained from locationForDisplay or coordinates under the groupOfLocations section in the datex document.
