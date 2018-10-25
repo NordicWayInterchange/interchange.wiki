@@ -7,17 +7,17 @@ When road side equipment is connected to the interchange node, the message volum
 # Non-functional requirements
 
 The Interchange Node should focus on delivery guaranty, but also strive to keep latency low.
-Persistent messages will increase delivery guaranty between broker restarts, but will lead to higher latency.
-
 The latency will be measured on the server as the time between a message is written to the onramp-queue, and when the message is delivered to the out-queue for a partner.
 
+Persistent messages will increase delivery guaranty between broker restarts, but will lead to higher latency.
+
 Processing of messages in the Interchange App will not use transactions when reading from the onramp-queue.
-Non-transactional is chosen in order to support multiple instances of the Interchange App, and keeping the latency low.
+Non-transactional is chosen to support multiple instances of the Interchange App, and to keep the latency low.
 If the processing of the message fails, the message headers and body will be logged. 
 
-The project shall report in what order of magnitude persisting messages and using transactions will influence latency.
+The project shall report how much persisting messages and using transactions will influence latency.
 
-The message broker will consume memory while distributing messages to the partners. To cope with the message consumption the size of the out-queues to the partners must be limited.
+The message broker will consume memory while distributing messages to the partners. To cope with the message consumption, the size of the out-queues to the partners must be limited.
 The existing node uses time-to-live limits to limit the queue sizes. This makes the message delivery predictable for the partners, but the current ttl scheme is subject for discussion when new business cases with higher message load is introduced.
 
 Provisioning of queues and users: The first version of the node is limited to using the QPID admin tool.
