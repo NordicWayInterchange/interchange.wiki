@@ -26,15 +26,22 @@ See [non-functional requirements](https://github.com/NordicWayInterchange/interc
 
 # Message handling
 
-## Message validation
-When messages are read from the onramp queue, they are validated to decide if they should be 
-forwarded to the exchange or dropped.
+## IxnMessage domain object
+Incoming TextMessages are converted to a IxnMessage domain object to make handling the message easier.
+Messages are read from the 'onramp' queue with the method
+```
+public void receiveMessage(TextMessage textMessage)
+``
 
-Validation is handled by the boolean method 
+
+## Message validation
+Message validation is handlet when the message is read from the 'onramp' queue by the method
+
 
 ```
 public boolean isValid(TextMessage message)
 ```
+
 
 is the InterchangeApp, which returns
 true if the message is valid.  
