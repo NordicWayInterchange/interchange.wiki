@@ -31,7 +31,7 @@ Incoming TextMessages are converted to a IxnMessage domain object to make handli
 Messages are read from the 'onramp' queue with the method
 ```
 public void receiveMessage(TextMessage textMessage)
-``
+```
 This method passes a reference of the TextMessage object to the isValid() method, and if the message 
 is valid a new IxnMessage object is created with the data from the TextMessage object. 
 The IxnMessage object is then passed to the method that does the message dispatching.
