@@ -51,6 +51,11 @@ The message is validated on the following criteria:
 * Has a 'userID'
 * 'what' is not empty
 * Message body is not empty
+
+## Time To Live
+Time to live is set by the IxnMessage constructor. If the ttl on the TextMessage object is less than or 
+equal to 0, the IxnMessage object gets a default ttl of 1 day. If the the ttl is higher than 8 days, 
+the ttl is set to 8 days. Otherwise the given ttl is kept on the message.
  
 ## Sending messages 
 Messages are sent to the appropriate destination("test-out" or "dequeue") with the following method in IxnMessageProducer:
