@@ -10,4 +10,8 @@
 |ttl| If “ttl” is absent, it is set to 86400000 milliseconds (1 day) and if greater than 691200000 milliseconds (8 days), it is set to 691200000 milliseconds.| | long|
 |JMSXUserID|   | x| String|
 
+|Header field | Description | Required | Type |
+|-------------|-------------|:----------:|:------:|
+|JMSExpiration| The sum of the time-to-live value specified by the client and the GMT at the time of the send or publish. If JMSExpiration is not set, is 0, the Interchange App automatically sets expiration values to 1 day. | x | long |
+
 1. The fields *lat* and *lon* are used by the Interchange for doing filtering based on the geographical location of the incident. These values should be as precise as possible, but it is not required to exactly match the actual location, since incidents can be relevant for a larger area. The value can be obtained from locationForDisplay or coordinates under the groupOfLocations section in the datex document.
