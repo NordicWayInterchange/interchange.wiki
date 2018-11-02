@@ -4,6 +4,10 @@ Typical message size of one Datex2 message is 20 kB.
 
 When road side equipment is connected to the interchange node, the message volume will rise significantly.
 
+# GDPR 
+The interchange does not process personal information. 
+The partners of the interchange node is responsible for _not_ sending personal information to the node.
+
 # Non-functional requirements
 
 The Interchange Node should focus on delivery guaranty, but also strive to keep latency low.
