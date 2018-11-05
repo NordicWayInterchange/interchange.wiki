@@ -1,8 +1,6 @@
 Incoming messages to the InterchangeApp are processed and sent to the header exchange 'nwEx'. 
 
-Using a JMS Message Selector, the exchange forwards messages based on the message header. When a new queue is created for a Nordic Way partner, it is defined with an appropriate filter based on which messages they are interested in. 
-
-Filters are created using a syntax that mimics the SQL WHERE statement.
+The exchange forwards messages based on the message header. When a new queue is created for a Nordic Way partner, it is defined with an appropriate filter based on which messages they are interested in. Filters are created using JMS Message Selector. The filter syntax mimics the SQL WHERE statement.
 
 For example, if a Nordic Way partner would like all messages for country 'NO' and situation record type 'Obstruction', we configure the filter for the queue in the following manner: 
 
