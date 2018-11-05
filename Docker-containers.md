@@ -1,4 +1,15 @@
 
+
+
+##### Table of Contents  
+[Container Diagram](#container-diagram)  
+[Ports](#ports)  
+[Getting Shell](#getting-shell)  
+[Postgis](#postgis)  
+
+## Container diagram
+![](https://wiki.bouvet.no/rest/gliffy/1.0/embeddedDiagrams/117542e1-1918-42e8-b33a-1fc9f601c65a.png "Docker containers")
+
 ## Ports
 
 At the moment the InterchangeApp is communicating with Qpid on port 5672. We will switch to port 5671 when the
@@ -9,5 +20,79 @@ Elasticsearch port 9200 is bound to localhost 9200 for debugging purposes. This 
 This is also the case for PostGIS. The binding of PostGIS port 5432 will be removed, and this port will be
 be exposed instead.
 
+## Getting shell 
+To access the container shell use the following command
+```
+docker exec -it container_name /bin/bash
+```
+- ```exec``` Runs a command in a running container
+- ```-it``` Two flags: ```-i```, meaning interactive, keeps STDIN open even if the container is running in the background. ```-t``` allocates a pseudo-TTY. 
 
-![](https://wiki.bouvet.no/rest/gliffy/1.0/embeddedDiagrams/117542e1-1918-42e8-b33a-1fc9f601c65a.png)
+
+## PostGIS
+
+### Building the PostGIS docker image
+
+From the directory containing the ```Dockerfile``` and the ```init.sql``` file, run the following command to build the PostGIS docker image
+```
+docker build -t postgis .
+```
+
+- ```-t``` gives the image the name  'postgis'. An optional tag can be added at this stage. A tag is added by giving the image a name in the 'name:tag' format.
+
+
+This will build an image called ```postgis```. To see all the created images, use the command ```docker images```. By running this command we see our newly created image.
+
+```
+REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
+postgis             latest              c4a97b185132        3 minutes ago       666MB
+```
+
+### Running the PostGIS docker image 
+The following command runs the postgis-image, and creates a container called ```postgis_container``` :
+```
+docker run --name postgis_container -e POSTGRES_USER=geolookup -e POSTGRES_PASSWORD=geolookup -e POSTGRES_DB=geolookup -p 5432:5432 -d postgis
+```
+
+- ```-e``` Sets an environment variable in the container.
+-  ```POSTGRES_USER=geolookup``` Creates a database user 'geolookup'
+- ```POSTGRES_PASSWORD=geolookup``` Sets the password of the user to 'geolookup'
+- ```POSTGRES_DB=geolookup``` Creates a database called 'geolookup'
+- ```-d``` Sets the container to run in the background, in detached mode.
+
+
+The output of ```docker container ls```  is now:
+```
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS               NAMES
+d2cabd523805        postgis             "docker-entrypoint.s…"   15 seconds ago      Up 14 seconds       5432/tcp            postgis_container
+```
+
+
+
+
+
+### Testing a lookup
+
+To test a lookup, first login to psql with the username (```-U```) we created: 
+
+```
+root@1bbe9342922d:/# psql -U geolookup
+```
+
+This gives the psql prompt for the database 'geolookup'. 
+```
+geolookup=# 
+```
+
+We can now query the database with a given lat/lon
+```
+SELECT iso2 FROM worldshape_10kmbuffer WHERE ST_Within(ST_GeomFromText('POINT(10.0 63.0)'), worldshape_10kmbuffer.geom);
+```
+
+This query should give output 
+```
+iso2 
+------
+ NO
+(1 row)
+```
