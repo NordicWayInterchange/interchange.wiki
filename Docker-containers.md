@@ -1,12 +1,11 @@
 
-
-
 ##### Table of Contents  
 [Container Diagram](#container-diagram)  
 [Ports](#ports)  
 [Getting Shell](#getting-shell)  
 [Postgis](#postgis)  
 [Qpid](#qpid)  
+[InterchangeApp](#interchangeapp)   
 
 ## Container diagram
 ![](https://wiki.bouvet.no/rest/gliffy/1.0/embeddedDiagrams/117542e1-1918-42e8-b33a-1fc9f601c65a.png "Docker containers")
@@ -99,7 +98,6 @@ iso2
 ```
 
 ## Qpid 
-
 Create an image of the docker file
 ```
 docker build -t qpid_image .
@@ -134,5 +132,9 @@ To fix the problem, run the ```clean_qpid_script.bat``` script, which converts t
 ### Echanges
 * **nwEX** - A header exchange. Filters are configured on the exchange to route the messages based on headers.
 
-## Filters
-See page about filters 
+### Filters
+See page describing the exchange in detail and how to create filters for a queue: 
+[Qpid header exchange ](https://github.com/NordicWayInterchange/interchange/wiki/Qpid-header-exchange)
+
+## InterchangeApp
+The interchange app is written in Java 8 and is therefore build using a java 8 docker image as the base. An executable .jar is copied from the host into the container and executed. 
