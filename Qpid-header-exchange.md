@@ -22,28 +22,29 @@ Below is an example of the nwEx in JSON with three destination queues, one for a
     "durable" : true,
     "durableBindings" : [ {
       "arguments" : {
-        "x-filter-jms-selector" : "where1='SE'"
-      },
-      "bindingKey" : "where1",
-      "destination" : "SE-out"
-    }, {
-      "arguments" : {
         "x-filter-jms-selector" : "where1='NO'"
       },
       "bindingKey" : "where1",
       "destination" : "NO-out"
     }, {
       "arguments" : {
+        "x-filter-jms-selector" : "where1 LIKE '%'"
+      },
+      "bindingKey" : "where1",
+      "destination" : "test-out"
+    }, {
+      "arguments" : {
         "x-filter-jms-selector" : "where1='NO' AND what='Obstruction'"
       },
       "bindingKey" : "where1, what",
       "destination" : "NO-Obstruction"
-    } ],
-    "lastUpdatedBy" : "admin",
-    "lastUpdatedTime" : 1541415511798,
-    "createdBy" : "admin",
-    "createdTime" : 1541410337635
-  }
+    }, {
+      "arguments" : {
+        "x-filter-jms-selector" : "where1='SE'"
+      },
+      "bindingKey" : "where1",
+      "destination" : "SE-out"
+      } ] }
 ```
 
 
@@ -57,9 +58,9 @@ Below is an example of the nwEx in JSON with three destination queues, one for a
 |( )|	Brackets|	(releaseYear < 1980) OR (releaseYear > 1989)|
 |AND, OR, NOT|	Logical operators|	(releaseYear < 1980) AND NOT (title = 'Thriller')|
 |=, <>, <, <=, >, >=|	Comparison operators|	(releaseYear < 1980) AND (title <> 'Thriller')|
-|LIKE|	String comparison with wildcards '_' and '%' (more)|	title LIKE 'Thrill%'|
-|IN|	Find value in set of strings (more)|	title IN ('Off the wall', 'Thriller', 'Bad')|
-|BETWEEN|	Check whether number is in range (both numbers inclusive) (more)|	releaseYear BETWEEN 1980 AND 1989|
+|LIKE|	String comparison with wildcards '_' and '%' |	title LIKE 'Thrill%'|
+|IN|	Find value in set of strings |	title IN ('Off the wall', 'Thriller', 'Bad')|
+|BETWEEN|	Check whether number is in range (both numbers inclusive) |	releaseYear BETWEEN 1980 AND 1989|
 |IS NULL, IS NOT NULL|	Check whether value is null or not null.|	releaseYear IS NOT NULL|
 |*, +, -, /|	Arithmetic operators|	releaseYear * 2 > 2000 - 20|
 
