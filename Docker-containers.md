@@ -6,6 +6,7 @@
 [Ports](#ports)  
 [Getting Shell](#getting-shell)  
 [Postgis](#postgis)  
+[Qpid](#qpid)  
 
 ## Container diagram
 ![](https://wiki.bouvet.no/rest/gliffy/1.0/embeddedDiagrams/117542e1-1918-42e8-b33a-1fc9f601c65a.png "Docker containers")
@@ -96,3 +97,42 @@ iso2
  NO
 (1 row)
 ```
+
+## Qpid 
+
+Create an image of the docker file
+```
+docker build -t qpid_image .
+```
+
+Run the container and expose the ports 
+```
+docker run --name qpid_container -p 8080:8080/tcp -p 5672:5672/tcp qpid_image
+````
+**Port 5672 is not for encrypted communication. For secure communication use port 5671**
+
+Access the management web console at http://localhost:8080/ with the username/password admin/admin
+
+### On Windows?
+
+You might experience some problems when using Windows. This is due to the ```docker-entrypoint.sh``` script having trailing 
+Windows newlines. The user will se an error along the lines of 
+```
+standard_init_linux.go:190: exec user process caused "no such file or directory"
+```
+To fix the problem, run the ```clean_qpid_script.bat``` script, which converts the script to Unix line endings.
+
+
+### Queues
+* **onramp** - All messages to the broker are sent here.
+* **test-out** - Used for testing purposes. All messages from the nwEx go here.
+* **dlqueue** - Used for messages that are not valid. Useful for debugging.
+* **NO-out** - A queue simulating a NW partner subscribing to messages for country 'NO'
+* **NO-Obstruction** - A queue simulating a NW partner subsribing to messages for country 'NO' with situation record 'Obstruction'
+* **SE-out** - A queue simulating a NW partner subsribing to messages for country 'SE'
+
+### Echanges
+* **nwEX** - A header exchange. Filters are configured on the exchange to route the messages based on headers.
+
+## Filters
+See page about filters 
