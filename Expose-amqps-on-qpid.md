@@ -28,6 +28,7 @@ Use the qpid management console (http://localhost:8080/)
 
 # Authentication provider 
 Add a new authentication provider. 
+
 | Field | Value |
 | ---- | ---- |
 | Name | clientCerts |
