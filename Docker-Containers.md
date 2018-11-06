@@ -9,7 +9,8 @@
 [Logstash](#logstash)   
 [Filebeat](#filebeat)      
 [Elasticsearch](#elasticsearch)   
-[Kibana](#kibana)      
+[Kibana](#kibana)   
+[Using Windows](#using-windows)      
 
 ## Container diagram
 ![](https://wiki.bouvet.no/rest/gliffy/1.0/embeddedDiagrams/117542e1-1918-42e8-b33a-1fc9f601c65a.png "Docker containers")
@@ -229,3 +230,8 @@ Otherwise click `Index Pattern` under `Kibana`.
 Enter your index pattern and click ```Next Step```. 
 Choose if you want to add a ``Time Filter``. 
 Click ``Create index pattern`` to create the index pattern.
+
+# Using Windows?
+
+If sharing doesn't work (for example postrges saying it can't write log files),
+try unsharing and then sharing your local disk (usually c:) in the docker settings under "Shared Drives"
