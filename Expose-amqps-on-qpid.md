@@ -1,7 +1,9 @@
 After generating the server key store and trust store, it is time to set up the secure amqp port.
+[(generate certificates)](https://github.com/NordicWayInterchange/interchange/wiki/Secure-communication)
+
 Here are the steps necessary for exposing the amqps protocol.
 
-http://localhost:8080/
+Use the qpid management console (http://localhost:8080/)
 
 # Trust store
 | Field | Value |
@@ -13,3 +15,13 @@ http://localhost:8080/
 | Peers only | false | 
 | Java trust store type | jks | 
 | Trust manager factory algorithm | |
+
+
+# Key store
+| Field | Value |
+| ---- | ---- |
+| Name | localhost |
+| Type | FileKeyStore |
+| Certificate alias | todo "1" <the alias selected> | 
+| Java key store type | pkcs12 |
+| Key manager factory algorithm | |
