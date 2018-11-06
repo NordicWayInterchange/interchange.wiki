@@ -13,8 +13,9 @@ openssl pkcs12 -export -out localhost.p12 -inkey localhost.key -in localhost.crt
 ```
 # Trust store
 Common for both the server and client.
+```
 keytool -import -trustcacerts -alias localhost -file localhost.crt -keystore truststore.jks -storepass <the password>
-
+```
 # Client
 
 ## Generate keypair
