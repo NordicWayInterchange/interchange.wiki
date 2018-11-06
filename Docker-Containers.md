@@ -6,6 +6,10 @@
 [Postgis](#postgis)  
 [Qpid](#qpid)  
 [InterchangeApp](#interchangeapp)   
+[Logstash](#logstash)   
+[Filebeat](#filebeat)      
+[Elasticsearch](#elasticsearch)   
+[Kibana](#kibana)      
 
 ## Container diagram
 ![](https://wiki.bouvet.no/rest/gliffy/1.0/embeddedDiagrams/117542e1-1918-42e8-b33a-1fc9f601c65a.png "Docker containers")
@@ -138,3 +142,90 @@ See page describing the exchange in detail and how to create filters for a queue
 
 ## InterchangeApp
 The interchange app is written in Java 8 and is therefore build using a java 8 docker image as the base. An executable .jar is copied from the host into the container and executed. 
+
+## Logstash
+Logstash ingests data from mulitple sources (filebeat instances), 
+with the possibility of structuring them, making them easier to 
+query. At this point we have not done any structuring of logs in 
+logstash, but this is a clear point of development for the next
+iteration.
+The Dockerfile is in the "logstash" directory under docker-compose.
+To create an image:
+```
+docker build -t logstash_image .
+```
+
+Run the container:
+```
+docker run --rm -it -p 9200:9200 -p 9300:9300 logstash_image
+```
+
+## Filebeat
+Is a fileshipper that ships the logfiles from the application to Logstash. 
+
+Filebeat shares a volume with the application container where the
+application logs are stored, and forwards the logs to Logstash.
+This volume is read only from the Filebeat side.
+
+Filebeat is only
+forwarding .log files at the moment. It would perhaps be easier
+to use .csv for the future to set up filters or pipelines in 
+logstash.
+ 
+
+## Elasticsearch
+Elasticsearch stores the logfiles and makes them available to Kibana.
+
+Elasticsearch needs quite a bit of memory to run. If the default memory limit 
+of Docker is not set to at least 4 GB, Elasticsearch can be quite unstable. 
+
+For debugging purposes, the Elasticsearch port 9200 is also bound
+to the same port on localhost. This binding should be removed once 
+we are confident everything is working, so that Kibana is the 
+only entrypoint to the logs.
+
+
+#### Seeing the number of files in Elasticsearch
+```
+http://localhost:9200/_count?pretty
+```
+
+
+## Kibana
+In the docker-compose file we bind Kibana's port 5601 port to the 
+same port on localhost to access the visualization function 
+that Kibana offers.
+
+Kibana can take some time at startup to connect with elasticsearch
+to display the logfiles.
+
+
+To open Kibana:
+```
+http://localhost:5601
+```
+
+#### Kibana index patterns
+An index pattern tells Kibana which Elasticsearch indices you
+want to explore. An index pattern is created to select files
+from Elasticsearch, so the index pattern must match files 
+that already exist in Elasticsearch.
+
+*If you want to view logfiles using Kibana, you must first create
+an index pattern*
+
+### Viewing index patterns
+To see existing index patterns use:
+```
+http://localhost:9200/_cat/indices
+```
+
+### Defining an index pattern
+To create an index pattern, open Kibana in your
+browser and navigate to ```Management```. If this is your first
+index pattern, the ```Create Index Pattern``` page opens automatically.
+Otherwise click `Index Pattern` under `Kibana`. 
+
+Enter your index pattern and click ```Next Step```. 
+Choose if you want to add a ``Time Filter``. 
+Click ``Create index pattern`` to create the index pattern.
