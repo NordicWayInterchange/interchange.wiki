@@ -9,24 +9,17 @@ a separate network within the IXN that binds these containers
 together, and prevents the application containers from accessing
 them.
 
-## Logfiles
-
-At the moment we are pushing logs only from postgis and qpid into the 
-elastic stack. When the Interchange App is up and running, 
-we will also add logs from the Interchange App to the elastic stack. 
-
 Both postgis and qpid have existing functions for logging. 
 Postgis creates both .log and .csv files. Qpid logs only in .log 
 for the moment.
 
 
+## Logfiles
 
 The logs for postgis are located in the postgis container at 
 ```
 /var/log/postgresql
 ```
-
-
 
 The logs for qpid are located in the qpid container at
 ```
