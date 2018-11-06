@@ -1,8 +1,9 @@
 # Docker compose
 
 #### Table of contents   
-[Running the containers with compose](#running-the-containers-with-compose)   
+[Running the containers with compose](#running-the-containers-with-compose)      
 [Container networks](#container-networks)   
+[Using Windows?](#using-windows)       
 
 ## Running the containers with compose 
 The ```docker-compose.yml``` describes the setup of the following Docker containers:
@@ -33,3 +34,8 @@ The docker compose file defines two different networks
 
 ## Docker health check
 TODO 
+
+# Using Windows?
+
+If sharing doesn't work (for example postrges saying it can't write log files),
+try unsharing and then sharing your local disk (usually c:) in the docker settings under "Shared Drives"
