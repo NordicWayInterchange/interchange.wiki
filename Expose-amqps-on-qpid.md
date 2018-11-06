@@ -25,3 +25,20 @@ Use the qpid management console (http://localhost:8080/)
 | Certificate alias | todo "1" <the alias selected> | 
 | Java key store type | pkcs12 |
 | Key manager factory algorithm | |
+
+# Port
+| Field | Value |
+| ---- | ---- |
+| Name | AMQPS |
+| Port Type | AMQP |
+| Port Number | 5671 |
+| Protocols | AMQP_0_9, AMQP_0_10, AMQP_0_9_1, AMQP_0_8, AMQP_1_0 |
+| Authentication Provider | clientCerts |
+| Binding address |* |
+| Transports |TCP, SSL|
+| Maximum number of connections | |
+| Key Store | localhost |
+| Need SSL Client Certificate | true |
+| Want SSL Client Certificate | false |
+| Client Certificate Recorder | |
+| Trust Stores | truststore |
