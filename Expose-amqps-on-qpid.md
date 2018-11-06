@@ -26,6 +26,14 @@ Use the qpid management console (http://localhost:8080/)
 | Java key store type | pkcs12 |
 | Key manager factory algorithm | |
 
+# Authentication provider 
+Add a new authentication provider. 
+| Field | Value |
+| ---- | ---- |
+| Name | clientCerts |
+| Type | External | 
+| Use full DN | false |
+
 # Port
 | Field | Value |
 | ---- | ---- |
