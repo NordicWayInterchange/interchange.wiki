@@ -11,7 +11,7 @@ openssl x509 -req -days 365 -in localhost.csr -signkey localhost.key -out localh
 ```
 openssl pkcs12 -export -name localhost -out localhost.p12 -inkey localhost.key -in localhost.crt -CAfile localhost.crt
 ```
-The parameter name will be the alias for the certificate in the keystore, and referred to in QPID keystore setup.
+The parameter _name_ will be the alias for the certificate in the keystore, and referred to in QPID keystore setup.
 
 # Trust store
 Common for both the server and client.
