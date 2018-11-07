@@ -34,3 +34,5 @@ openssl x509 -req -in guest.csr -CA localhost.crt -CAkey localhost.key -CAcreate
 ```
 openssl pkcs12 -export -out guest.p12 -inkey guest.key -in guest.crt -CAfile localhost.crt
 ```
+
+![Overview of keys/certificates and keystores](https://github.com/NordicWayInterchange/interchange/blob/master/interchangenode/cert%20generation.png)
