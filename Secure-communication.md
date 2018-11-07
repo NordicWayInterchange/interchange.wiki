@@ -24,6 +24,7 @@ keytool -import -trustcacerts -alias localhost -file localhost.crt -keystore tru
 ```
 openssl req -new -newkey rsa:2048 -nodes -keyout guest.key -out guest.csr
 ```
+TODO: Scripting the key generation with -subj
 ... cn = guest
 
 ## Sign the certificate
