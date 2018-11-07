@@ -22,7 +22,7 @@ Use the qpid management console (http://localhost:8080/)
 | ---- | ---- |
 | Name | localhost |
 | Type | FileKeyStore |
-| Certificate alias | todo "1" <the alias selected> | 
+| Certificate alias | localhost | 
 | Java key store type | pkcs12 |
 | Key manager factory algorithm | |
 
