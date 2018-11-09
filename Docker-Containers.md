@@ -15,6 +15,8 @@
 ## Container diagram
 ![](https://wiki.bouvet.no/rest/gliffy/1.0/embeddedDiagrams/117542e1-1918-42e8-b33a-1fc9f601c65a.png "Docker containers")
 
+The version 1 of the interchange node will not have a separate user repository (the LDAP on the diagram above).
+
 ## Ports
 
 At the moment the InterchangeApp is communicating with Qpid on port 5672. We will switch to port 5671 when the
