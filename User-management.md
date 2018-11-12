@@ -7,7 +7,15 @@ The general idea is to have users that can send and receive messages separate fr
 
 The actual capabilities of different groups and their members are described as ACL rules.
 
-_Note_ **This means  that we have to generate each client certificate with a CN that matches the expected "who" header that the client is intended to send**. So, for example, a certificate for the NPRA would need to have a CN of "Norwegian Public Roads Administration".
+_Note_ **This means  that we have to generate each client certificate with a CN that matches the expected "who" header that the client is intended to send**. So, for example, a certificate for the NPRA would need to have a CN of "Norwegian 
+Public Roads Administration".
+
+## Initial testing
+
+We need to test a few things, but in particular:
+1. At en gyldig bruker med gyldig sertifikat som ligger i riktig brukergruppe kan sende og motta meldinger.
+2. At en gyldig bruker med gyldig sertifikat som ikke ligger i brukergruppen, ikke kan sende og motta meldinger.
+3. At en bruker med er sertifikat som ikke er signert riktig ikke kan sende og motta meldinger, uansett CN.
 
 # Data store for users of the message broker
 The data storage for users must be used as an Authentication provider in the message broker.
