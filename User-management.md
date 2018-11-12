@@ -1,3 +1,14 @@
+# Client certificate-based authentication
+One option is to use SSL Client certificate authentication. This uses the "[External Authentication Provider](https://qpid.apache.org/releases/qpid-broker-j-7.0.6/book/Java-Broker-Security.html#Java-Broker-Security-External-Provider)".
+ 
+We have two options of identifying the authenticated user, either by the full DN of the client certificates' X500Principal, or only the CN (common name). We suggest using the CN, as this plays better with internal authorization controls, like ACL's.
+
+The general idea is to have users that can send and receive messages separate from users that can maintain and configure the solution, in separate user groups. 
+
+The actual capabilities of different groups and their members are described as ACL rules.
+
+_Note_ **This means  that we have to generate each client certificate with a CN that matches the expected "who" header that the client is intended to send**. So, for example, a certificate for the NPRA would need to have a CN of "Norwegian Public Roads Administration".
+
 # Data store for users of the message broker
 The data storage for users must be used as an Authentication provider in the message broker.
 Must be a separate container. 
