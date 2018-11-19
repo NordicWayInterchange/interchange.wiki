@@ -25,7 +25,7 @@ We need to test a few things, but in particular:
 3. A user presenting a certificate not signed by the appropriate CA must not be able to send and receive messages, not matter the CN or other settings in the certificate. 
 
 # Data store for users of the message broker
-The data storage for users must be used as an Authentication provider in the message broker.
+If we need a separate storage for users, it should be used as an Authentication provider in the message broker.
 Must be a separate container. 
 Admin client for the user storage is not included.
 
