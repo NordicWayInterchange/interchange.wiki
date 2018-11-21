@@ -20,11 +20,16 @@ We are using two different levels of users, reflected in two groups:
 ## Initial testing
 
 We need to test a few things, but in particular:
-1. A valid user presenting a valid, signed certificate, and whose user name is in the correct user group, must be able to send and receive messages.
+1. A user presenting a certificate not signed by the appropriate CA must not be able to send and receive messages, no matter the CN or other settings in the certificate. 
 2. A valid user presenting a valid, signed certificate, but whose username is not in the correct user group, must not be able to send and receive messages.
-3. A user presenting a certificate not signed by the appropriate CA must not be able to send and receive messages, no matter the CN or other settings in the certificate. 
-4. A valid user presenting a valid, signed certificate, and whose user name is in the message-users user group, must only be able to send messages to the onramp queue.
-5. A valid user presenting a valid, signed certificate, and whose user name is in the message-users user group, must only be able to read from their own, dedicated receive queue.
+3. A valid user presenting a valid, signed certificate, and whose user name is in the message-users user group, must 
+   1. only be able to send messages to the onramp queue.
+   2. only be able to read from their own, dedicated receive queue.
+4. The user for the interchange application must be able to:
+   1. consume messages from onramp.
+   2. produce messages on nwEx
+5. No other users than the interchange application user may be allowed to read from onramp and/or produce messages on nwEx. 
+
 # Data store for users of the message broker
 If we need a separate storage for users, it should be used as an Authentication provider in the message broker.
 Must be a separate container. 
