@@ -16,6 +16,7 @@ We are using two different levels of users, reflected in two groups:
 1. Message-users. These are the user accounts used for sending and receiving messages on the system. Typically, each Roads Authority and Vendor using the system has its own account with a matching certificate. 
 2. Administrators. User accounts for administering users, queues and other facets of the system. This is at the moment implemented as a local passwds-file. We need to change this either to a local file with salted, streched passwords, LDAP or some other solution, depending on the best match with existing systems for the customer.
 
+In addidtion, each user in the message-users group will be given explicit rights to read from a dedicated out-queue.
  
 ## Initial testing
 
