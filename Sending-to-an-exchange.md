@@ -6,7 +6,7 @@
 
 ### What we tried:
 * nwEx as a headers exchange
-* Using `qpid-send` and `qpid-receive` to send and receive directly from the queues/exchange. 
+* From inside the qpid-cpp container, using `qpid-send` and `qpid-receive` to send and receive directly from the queues/exchange. 
 
 Create one queue and one exchange. Bind the queue to the exchange with a filter.
 ```
