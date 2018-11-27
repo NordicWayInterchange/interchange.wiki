@@ -6,4 +6,20 @@
 
 * To give rights to groups of users, we need to add a Group Provider. This is located under `Broker -> Group Providers`. Add a new GroupFile with the path to the existing group file in `/usr/local/qpid/etc/groups`. 
 
+* Access control files and Group Providers are defined in `config.json` in `/work`:
+```
+"groupproviders" : [ {
+    "id" : "0955a455-fab1-4114-a094-9ed4379d625a",
+    "name" : "group-file",
+    "type" : "GroupFile",
+    "path" : "/usr/local/qpid/etc/groups",
+    "lastUpdatedBy" : "admin",
+    "lastUpdatedTime" : 1543307416603,
+    "createdBy" : "admin",
+    "createdTime" : 1543307416603
+  } ]
+```
+
+
+
 * Discuss: which user has which rights? 
