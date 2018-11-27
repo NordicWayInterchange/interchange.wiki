@@ -1,12 +1,16 @@
 # Server
 ### Generate keypair
+Generates a key pair and a certificate signing request that the server will self-sign.
 ```
 openssl req -new -newkey rsa:2048 -nodes -keyout localhost.key -out localhost.csr
 ```
+
 ### Sign the certificate
+The server has to sign its own certificate using its own key. 
 ```
 openssl x509 -req -days 365 -in localhost.csr -signkey localhost.key -out localhost.crt
 ```
+
 ### Load keypair into keystore
 ```
 openssl pkcs12 -export -name localhost -out localhost.p12 -inkey localhost.key -in localhost.crt -CAfile localhost.crt
@@ -14,10 +18,11 @@ openssl pkcs12 -export -name localhost -out localhost.p12 -inkey localhost.key -
 The parameter _name_ will be the alias for the certificate in the keystore, and referred to in QPID keystore setup.
 
 ### Signing a client's certificate signing request, generating a client certificate
+To add a new user, the user must generate a certificate signing request using their own keys. This certificate signing request (.csr file) is sent to the server, where it is signed. The server must send the client both the client certificate and the server certificate. Sign the user csr in the following way:
 ```
 openssl x509 -req -in guest.csr -CA localhost.crt -CAkey localhost.key -CAcreateserial -out guest.crt -days 365 -sha256
 ```
-The server must send the client both the client certificate and the server certificate. 
+
 
 
 # Trust store
@@ -32,7 +37,7 @@ keytool -import -trustcacerts -alias localhost -file localhost.crt -keystore tru
 openssl req -new -newkey rsa:2048 -nodes -keyout guest.key -out guest.csr
 ```
 The client must send their .csr file to the interchange administrators for signing. The client will receive
-a client certificate (.crt) file from the server, along with the server certificate. 
+a client certificate  and a server certificate from the server (.crt files). 
 
 TODO: Scripting the key generation with -subj
 ... cn = guest
