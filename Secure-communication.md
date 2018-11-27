@@ -6,6 +6,7 @@ openssl req -new -newkey rsa:2048 -nodes -keyout localhost.key -out localhost.cs
 ```
 
 ### Sign the certificate
+Normally the files would be sent to a third party certificate authority to sign the certificate request in order to verify the servers identity. In a minimal self signed server PKI situation, the server must sign the client certificates - see below.
 The server has to sign its own certificate using its own key. 
 ```
 openssl x509 -req -days 365 -in localhost.csr -signkey localhost.key -out localhost.crt
