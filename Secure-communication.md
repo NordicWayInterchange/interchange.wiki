@@ -31,7 +31,8 @@ keytool -import -trustcacerts -alias localhost -file localhost.crt -keystore tru
 ```
 openssl req -new -newkey rsa:2048 -nodes -keyout guest.key -out guest.csr
 ```
-The client must send their .csr file to the interchange administrators for signing. 
+The client must send their .csr file to the interchange administrators for signing. The client will receive
+a client certificate (.crt) file from the server, along with the server certificate. 
 
 TODO: Scripting the key generation with -subj
 ... cn = guest
