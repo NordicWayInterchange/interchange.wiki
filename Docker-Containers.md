@@ -101,6 +101,7 @@ Create an image of the docker file
 ```
 docker build -t qpid_image .
 ```
+## TODO update the run parameters - examples with and without SSL port
 
 Run the container and expose the ports 
 ```
