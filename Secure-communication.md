@@ -17,14 +17,6 @@ openssl pkcs12 -export -name localhost -out localhost.p12 -inkey localhost.key -
 ```
 The parameter _name_ will be the alias for the certificate in the keystore, and referred to in QPID keystore setup.
 
-### Signing a client's certificate signing request, generating a client certificate
-To add a new user, the user must generate a certificate signing request using their own keys. This certificate signing request (.csr file) is sent to the server, where it is signed. The server must send the client both the client certificate and the server certificate. Sign the user csr in the following way:
-```
-openssl x509 -req -in guest.csr -CA localhost.crt -CAkey localhost.key -CAcreateserial -out guest.crt -days 365 -sha256
-```
-
-
-
 # Trust store
 Common for both the server and client.
 ```
@@ -42,11 +34,22 @@ a client certificate  and a server certificate from the server (.crt files).
 TODO: Scripting the key generation with -subj
 ... cn = guest
 
+### Send to CA
+Normally the files would be sent to a third party certificate authority to sign the certificate request. 
+In a minimal self signed server PKI situation, the server must sign the client certificates - see below.
 
-# Both server and client? 
 ### Load keypair into keystore
 ```
 openssl pkcs12 -export -out guest.p12 -inkey guest.key -in guest.crt -CAfile localhost.crt
 ```
+
+# Certificate authority
+### Signing a client's certificate signing request, generating a client certificate
+To add a new user, the user must generate a certificate signing request using their own keys. This certificate signing request (.csr file) is sent to the server, where it is signed. The server must send the client both the client certificate and the server certificate. Sign the user csr in the following way:
+```
+openssl x509 -req -in guest.csr -CA localhost.crt -CAkey localhost.key -CAcreateserial -out guest.crt -days 365 -sha256
+```
+
+
 
 ![Overview of keys/certificates and keystores](https://github.com/NordicWayInterchange/interchange/blob/master/interchangenode/cert%20generation.png)
