@@ -39,19 +39,17 @@ TODO: Scripting the key generation with -subj
 Normally the files would be sent to a third party certificate authority to sign the certificate request. 
 In a minimal self signed server PKI situation, the server must sign the client certificates - see below.
 
-### Load keypair into keystore
-```
-openssl pkcs12 -export -out guest.p12 -inkey guest.key -in guest.crt -CAfile localhost.crt
-```
-
-# Certificate authority
-### Signing a client's certificate signing request, generating a client certificate
-To add a new user, the user must generate a certificate signing request using their own keys. This certificate signing request (.csr file) is sent to the server, where it is signed. The server must send the client both the client certificate and the server certificate. Sign the user csr in the following way:
+### Certificate authority (CA)
+The role of the CA is to sign a client's certificate signing request, generating a client certificate.
+To add a new interchange user, the interchange user must generate a certificate signing request using their own keys. This certificate signing request (.csr file) is sent to the CA, where it is signed with the CA's private key. The CA must send both the client certificate and the server certificate to the client. Sign the interchange user csr in the following way:
 ```
 openssl x509 -req -in guest.csr -CA localhost.crt -CAkey localhost.key -CAcreateserial -out guest.crt -days 365 -sha256
 ```
 
-
+### Load keypair into keystore
+```
+openssl pkcs12 -export -out guest.p12 -inkey guest.key -in guest.crt -CAfile localhost.crt
+```
 
 ![Overview of keys/certificates and keystores](https://github.com/NordicWayInterchange/interchange/blob/master/interchangenode/cert%20generation.png)
 
