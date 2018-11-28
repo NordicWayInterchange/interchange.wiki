@@ -54,3 +54,15 @@ openssl x509 -req -in guest.csr -CA localhost.crt -CAkey localhost.key -CAcreate
 
 
 ![Overview of keys/certificates and keystores](https://github.com/NordicWayInterchange/interchange/blob/master/interchangenode/cert%20generation.png)
+
+# Verify TLS with openssl
+In order to verify the secure communication and the exchange of the certificates without an amqp client - here is an example of how to use openssl to debug the TLS setup.
+```
+openssl s_client -connect localhost:5671 -cert guest.crt -key guest.key -CAfile localhost.crt
+```
+
+The parameters explained:
+* localhost:5671 - server name and the port number
+* -cert guest.crt - the certificate identifying the client
+* -key guest.key - the private key of the client 
+* -CAfile localhost.crt - when we have a self-signed server certificate, we must trust this servers certificate. This certificate goes in a trust store on java.
