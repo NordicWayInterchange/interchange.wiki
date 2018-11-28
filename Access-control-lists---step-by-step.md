@@ -32,11 +32,10 @@ if we want to limit a user to write to a specific queue, we need to give the use
 ACL ALLOW-LOG guest PUBLISH EXCHANGE name="" routingKey="onramp"
 ```
 
-
 ## ACL statements and testing
 
 | User/User Group | Permissions                                               | ACL Rules                                                                                                                                                                 | Tested                                                                                                                                                                                        |
 |-----------------|-----------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Admin           | All                                                       | ACL ALLOW admin ALL ALL                                                                                                                                                   |                                                                                                                                                                                               |
-| Guest           | Connect to VIRTUALHOST <br> Write to onramp Read from test-out | ACL ALLOW-LOG guest ACCESS VIRTUALHOST name="localhost" <br> ACL ALLOW-LOG guest CONSUME QUEUE name="test-out" <br> ACL ALLOW-LOG guest PUBLISH EXCHANGEname="" routingKey="onramp" |  Guest can publish to queue 'onramp' <br> Guest can read from queue 'test-out' <br> Guest cannot publish to queue 'NO-out' <br> Guest cannot read from queue 'NO-out' <br> Guest cannot publish to exchange 'nwEx' |
+| Guest           | Connect to VIRTUALHOST <br> Write to onramp <br> Read from test-out| ACL ALLOW-LOG guest ACCESS VIRTUALHOST name="localhost" <br> ACL ALLOW-LOG guest CONSUME QUEUE name="test-out" <br> ACL ALLOW-LOG guest PUBLISH EXCHANGEname="" routingKey="onramp" |  Guest can publish to queue 'onramp' <br> Guest can read from queue 'test-out' <br> Guest cannot publish to queue 'NO-out' <br> Guest cannot read from queue 'NO-out' <br> Guest cannot publish to exchange 'nwEx' |
 |      |          |            |          |
