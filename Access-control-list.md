@@ -85,15 +85,16 @@ ACL ALLOW-LOG guest PUBLISH EXCHANGE name="" routingKey="onramp"
 ## ACL user groups
 Located at `/usr/local/qpid/etc/groups`
 ```
-messaging-users.users=guest,client,server
+messaging-users.users=guest, no_user, se_user
 administrators.users=admin
-webadmins.users=webadmin
+ixnapp.users=ixnapp
 ```
 
 ## ACL statements and testing for user groups
 | User/User Group | Permissions                                               | ACL Rules                                                                                                                                                                 | Tested                                                                                                                                                                                        |
 |-----------------|-----------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|   messaging-users   | Connect to VIRTUALHOST <br> Write to onramp |ACL ALLOW-LOG guest ACCESS VIRTUALHOST name="localhost" <br> ACL ALLOW-LOG guest PUBLISH EXCHANGE name="" routingKey="onramp" |messaging-users can publish to queue 'onramp' <br> messaging-users cannot publish to queue 'NO-out' <br> messaging-users cannot publish to exchange 'nwEx'          |
+|   messaging-users   | Connect to VIRTUALHOST <br> Write to onramp |ACL ALLOW-LOG guest ACCESS VIRTUALHOST name="localhost" <br> ACL ALLOW-LOG guest PUBLISH EXCHANGE name="" routingKey="onramp" |messaging-users can publish to queue 'onramp' <br> messaging-users cannot publish to queue 'NO-out' <br> messaging-users cannot publish to exchange 'nwEx'|
+|ixnapp|Connect to VIRTUALHOST <br> Read from queue 'onramp' <br> Publish to exchange 'nwEx'|ACL ALLOW-LOG ixnapp ACCESS VIRTUALHOST name="localhost" <br> ACL ALLOW-LOG ixnapp PUBLISH EXCHANGE name="nwEx" <br> ACL ALLOW-LOG ixnapp CONSUME QUEUE name="onramp"| **not tested** |
 
 ## ACL statements and testing for users
 
