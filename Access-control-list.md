@@ -90,16 +90,17 @@ administrators.users=admin
 ixnapp.users=ixnapp
 ```
 
-## ACL statements and testing for user groups
-| User/User Group | Permissions                                               | ACL Rules                                                                                                                                                                 | Tested                                                                                                                                                                                        |
+## ACL rules and testing for groups of users
+| User Group | Permissions                                               | ACL Rules                                                                                                                                                                 | Tested                                                                                                                                                                                        |
 |-----------------|-----------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |   messaging-users   | Connect to VIRTUALHOST <br> Write to onramp |ACL ALLOW-LOG guest ACCESS VIRTUALHOST name="localhost" <br> ACL ALLOW-LOG guest PUBLISH EXCHANGE name="" routingKey="onramp" |messaging-users can publish to queue 'onramp' <br> messaging-users cannot publish to queue 'NO-out' <br> messaging-users cannot publish to exchange 'nwEx'|
 |ixnapp|Connect to VIRTUALHOST <br> Read from queue 'onramp' <br> Publish to exchange 'nwEx'|ACL ALLOW-LOG ixnapp ACCESS VIRTUALHOST name="localhost" <br> ACL ALLOW-LOG ixnapp PUBLISH EXCHANGE name="nwEx" <br> ACL ALLOW-LOG ixnapp CONSUME QUEUE name="onramp"| **not tested** |
 
-## ACL statements and testing for users
+## ACL rules and testing for individual users
 
-| User/User Group | Permissions                                               | ACL Rules                                                                                                                                                                 | Tested                                                                                                                                                                                        |
+| User | Permissions                                               | ACL Rules                                                                                                                                                                 | Tested                                                                                                                                                                                        |
 |-----------------|-----------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Admin           | All                                                       | ACL ALLOW admin ALL ALL                                                                                                                                                   |                                                                                                                                                                                               |
 | Guest           |  Read from test-out|  ACL ALLOW-LOG guest CONSUME QUEUE name="test-out"  |Guest can read from queue 'test-out'  <br> Guest cannot read from queue 'NO-out' |
-|      |          |            |          |
+| no_user| Read from queue 'NO-out' | ACL ALLOW-LOG no_user CONSUME QUEUE name="NO-out"   | **not tested** |
+| se_user| Read from queue 'SE-out' | ACL ALLOW-LOG se_user CONSUME QUEUE name="SE-out"   | **not tested** |
