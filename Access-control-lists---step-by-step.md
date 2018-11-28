@@ -33,6 +33,7 @@ ACL ALLOW-LOG guest PUBLISH EXCHANGE name="" routingKey="onramp"
 ```
 
 ## ACL user groups
+Located at `/usr/local/qpid/etc/groups`
 ```
 messaging-users.users=guest,client,server
 administrators.users=admin
