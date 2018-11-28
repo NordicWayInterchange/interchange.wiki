@@ -111,6 +111,12 @@ When a new user approaches with a certificate signing request, and is approved a
 
 **Example**: Nordic Way partner Alice (CN=alice) approaches with a CSR. When she is approved as a user, her private queues are created, and the ACL file is updated to give her rights to read from her queues. 
 
+From groups file: 
+```
+messaging-users.users=guest,no_user,se_user,alice
+```
+
+From ACL file:
 ```
 ACL ALLOW alice CONSUME QUEUE name="alice-private-queue"
 ```
