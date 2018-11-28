@@ -104,3 +104,13 @@ ixnapp.users=ixnapp
 | Guest           |  Read from test-out|  ACL ALLOW-LOG guest CONSUME QUEUE name="test-out"  |Guest can read from queue 'test-out'  <br> Guest cannot read from queue 'NO-out' |
 | no_user| Read from queue 'NO-out' | ACL ALLOW-LOG no_user CONSUME QUEUE name="NO-out"   | **not tested** |
 | se_user| Read from queue 'SE-out' | ACL ALLOW-LOG se_user CONSUME QUEUE name="SE-out"   | **not tested** |
+
+## Adding a new user
+
+When a new user approaches with a certificate signing request, and is approved as a user, they must be added to the ACL file. In the ACL file they are referred to by their common name (CN). They can also be added to a group in the groups file. 
+
+**Example**: Nordic Way partner Alice (CN=alice) approaches with a CSR. When she is approved as a user, her private queues are created, and the ACL file is updated to give her rights to read from her queues. 
+
+```
+ACL ALLOW alice CONSUME QUEUE name="alice-private-queue"
+```
