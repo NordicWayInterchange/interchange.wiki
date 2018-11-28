@@ -32,11 +32,22 @@ if we want to limit a user to write to a specific queue, we need to give the use
 ACL ALLOW-LOG guest PUBLISH EXCHANGE name="" routingKey="onramp"
 ```
 
-## ACL statements and testing
+## ACL user groups
+```
+messaging-users.users=guest,client,server
+administrators.users=admin
+webadmins.users=webadmin
+```
+
+## ACL statements and testing for user groups
+| User/User Group | Permissions                                               | ACL Rules                                                                                                                                                                 | Tested                                                                                                                                                                                        |
+|-----------------|-----------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|   messaging-users   | Connect to VIRTUALHOST <br> Write to onramp |ACL ALLOW-LOG guest ACCESS VIRTUALHOST name="localhost" <br> ACL ALLOW-LOG guest PUBLISH EXCHANGE name="" routingKey="onramp" |messaging-users can publish to queue 'onramp' <br> messaging-users cannot publish to queue 'NO-out' <br> messaging-users cannot publish to exchange 'nwEx'          |
+
+## ACL statements and testing for users
 
 | User/User Group | Permissions                                               | ACL Rules                                                                                                                                                                 | Tested                                                                                                                                                                                        |
 |-----------------|-----------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Admin           | All                                                       | ACL ALLOW admin ALL ALL                                                                                                                                                   |                                                                                                                                                                                               |
-|   messaging-users   | Connect to VIRTUALHOST <br> Write to onramp |ACL ALLOW-LOG guest ACCESS VIRTUALHOST name="localhost" <br> ACL ALLOW-LOG guest PUBLISH EXCHANGE name="" routingKey="onramp" |messaging-users can publish to queue 'onramp' <br> messaging-users cannot publish to queue 'NO-out' <br> messaging-users cannot publish to exchange 'nwEx'          |
 | Guest           |  Read from test-out|  ACL ALLOW-LOG guest CONSUME QUEUE name="test-out"  |Guest can read from queue 'test-out'  <br> Guest cannot read from queue 'NO-out' |
 |      |          |            |          |
