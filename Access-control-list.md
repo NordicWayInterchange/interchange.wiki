@@ -1,7 +1,9 @@
 ## Creating and adding an ACL file, step by step.
 1. Create a file on the broker with .acl file extension. This is the file that defines access. 
 
-2. To add the file as an ACL, go to `qpid.test.io` under `Virtual host nodes. At the bottom of this dashboard, under `Virtual Host Access Control Provider`, there is an option of `add access control provider`. Give the Access Control Provider a name and select RuleBased. Default Result is the default access level of the broker. You can change this to what you want, but it is recommended to set the default access level to `DENY-LOG ALL ALL`. This prevents anyone from doing anything. To not lock myself out I added `ACL ALLOW-LOG admin ALL ALL`. All events are stored in the log under `Broker Logger -> Memory`. The config file for access control is in `/work/default/config/default.json`:
+2. To add the file as an ACL, go to `qpid.test.io` under `Virtual host nodes. At the bottom of this dashboard, under `Virtual Host Access Control Provider`, there is an option of `add access control provider`. Give the Access Control Provider a name and select RuleBased. Default Result is the default access level of the broker. You can change this to what you want, but it is recommended to set the default access level to `DENY-LOG ALL ALL`. This prevents anyone from doing anything. To not lock myself out I added `ACL ALLOW-LOG admin ALL ALL`. All events are stored in the log under `Broker Logger -> Memory`. 
+
+3. Access Control is defined in the default config file in `/work/default/config/default.json`:
 
 ```
 "virtualhostaccesscontrolproviders" : [ {
@@ -54,11 +56,9 @@
   } ]
 ```
 
-3. Find the passwd and groups file under `/usr/local/qpid/etc`. Use this to give rights to individual or groups of users. 
-
 4. To give rights to groups of users, we need to add a Group Provider. This is located under `Broker -> Group Providers`. Add a new GroupFile with the path to the existing group file in `/usr/local/qpid/etc/groups`. 
 
-5. Access control files and Group Providers are defined in `config.json` in `/work`:
+5. Group Providers are defined in `config.json` in `/work`:
 
 ```
 "groupproviders" : [ {
@@ -73,7 +73,6 @@
   } ]
 ```
 
-* Discuss: which user has which rights? 
 
 ## ACL problems with AMQP 1.0
 AMQP version 0.10 and older does not support writing directly to a queue, only to an exchange. The ACL rules have not been updated to reflect the changes in AMQP 1.0. This means that
