@@ -18,3 +18,5 @@
 
 4. Deployment in the cloud
   * [Deploying to an environment](https://github.com/NordicWayInterchange/interchange/wiki/Deploying-to-an-environment-(dev-test-prod))
+
+5. [Non-Functional Requirements](https://github.com/NordicWayInterchange/interchange/wiki/Non-functional-requirements)
