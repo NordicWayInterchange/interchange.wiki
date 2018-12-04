@@ -1,6 +1,18 @@
 * Qpid
-  * [Qpid header exchange](https://github.com/NordicWayInterchange/interchange/wiki/Qpid-header-exchange)
-  * [Qpid persistent queues](https://github.com/NordicWayInterchange/interchange/wiki/Qpid-persistent-queues)
-  * [Qpid cpp: Sending to an exchange](https://github.com/NordicWayInterchange/interchange/wiki/Qpid-cpp:-Sending-to-an-exchange)
+  * [Qpid Header Exchange](https://github.com/NordicWayInterchange/interchange/wiki/Qpid-header-exchange)
+  * [Qpid Persistent Queues](https://github.com/NordicWayInterchange/interchange/wiki/Qpid-persistent-queues)
+  * [Qpid C++: Sending To An Exchange](https://github.com/NordicWayInterchange/interchange/wiki/Qpid-cpp:-Sending-to-an-exchange)
   * [Exposing AMQPS on qpid](https://github.com/NordicWayInterchange/interchange/wiki/Expose-amqps-on-qpid)
+  * [Access Control List](https://github.com/NordicWayInterchange/interchange/wiki/Access-control-list)
+
 * Interchange App
+  * [Known Message Headers](https://github.com/NordicWayInterchange/interchange/wiki/Known-headers)
+  * [Message Handling](https://github.com/NordicWayInterchange/interchange/wiki/Message-Handling)
+* Docker
+  * [Docker Compose](https://github.com/NordicWayInterchange/interchange/wiki/Docker-Compose)
+  * [Docker Containers](https://github.com/NordicWayInterchange/interchange/wiki/Docker-Containers)
+  * [Logging Service](https://github.com/NordicWayInterchange/interchange/wiki/Logging-Service)
+
+* Deployment in the cloud
+  * [Deploying to an environment](https://github.com/NordicWayInterchange/interchange/wiki/Deploying-to-an-environment-(dev-test-prod))
+
