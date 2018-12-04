@@ -1,23 +1,23 @@
 0. [Home](https://github.com/NordicWayInterchange/interchange/wiki)
 1. Qpid
-  * [Header Exchange](https://github.com/NordicWayInterchange/interchange/wiki/Qpid-header-exchange)
-  * [Persistent Queues](https://github.com/NordicWayInterchange/interchange/wiki/Qpid-persistent-queues)
-  * [Qpid C++: Sending To An Exchange](https://github.com/NordicWayInterchange/interchange/wiki/Qpid-cpp:-Sending-to-an-exchange)
-  * [Exposing AMQPS on qpid](https://github.com/NordicWayInterchange/interchange/wiki/Expose-amqps-on-qpid)
-  * [Access Control List](https://github.com/NordicWayInterchange/interchange/wiki/Access-control-list)
-  * [Secure Communication](https://github.com/NordicWayInterchange/interchange/wiki/Secure-communication)
-  * [Server Names (the v-host issue)](https://github.com/NordicWayInterchange/interchange/wiki/Server-names)
-  * [User Management](https://github.com/NordicWayInterchange/interchange/wiki/Server-names)
+   * [Header Exchange](https://github.com/NordicWayInterchange/interchange/wiki/Qpid-header-exchange)
+   * [Persistent Queues](https://github.com/NordicWayInterchange/interchange/wiki/Qpid-persistent-queues)
+   * [Qpid C++: Sending To An Exchange](https://github.com/NordicWayInterchange/interchange/wiki/Qpid-cpp:-Sending-to-an-exchange)
+   * [Exposing AMQPS on qpid](https://github.com/NordicWayInterchange/interchange/wiki/Expose-amqps-on-qpid)
+   * [Access Control List](https://github.com/NordicWayInterchange/interchange/wiki/Access-control-list)
+   * [Secure Communication](https://github.com/NordicWayInterchange/interchange/wiki/Secure-communication)
+   * [Server Names (the v-host issue)](https://github.com/NordicWayInterchange/interchange/wiki/Server-names)
+   * [User Management](https://github.com/NordicWayInterchange/interchange/wiki/Server-names)
 
 2. Interchange App
-  * [Known Message Headers](https://github.com/NordicWayInterchange/interchange/wiki/Known-headers)
-  * [Message Handling](https://github.com/NordicWayInterchange/interchange/wiki/Message-Handling)
+   * [Known Message Headers](https://github.com/NordicWayInterchange/interchange/wiki/Known-headers)
+   * [Message Handling](https://github.com/NordicWayInterchange/interchange/wiki/Message-Handling)
 3. Docker
-  * [Docker Compose](https://github.com/NordicWayInterchange/interchange/wiki/Docker-Compose)
-  * [Docker Containers](https://github.com/NordicWayInterchange/interchange/wiki/Docker-Containers)
-  * [Logging Service](https://github.com/NordicWayInterchange/interchange/wiki/Logging-Service)
+   * [Docker Compose](https://github.com/NordicWayInterchange/interchange/wiki/Docker-Compose)
+   * [Docker Containers](https://github.com/NordicWayInterchange/interchange/wiki/Docker-Containers)
+   * [Logging Service](https://github.com/NordicWayInterchange/interchange/wiki/Logging-Service)
 
 4. Deployment in the cloud
-  * [Deploying to an environment](https://github.com/NordicWayInterchange/interchange/wiki/Deploying-to-an-environment-(dev-test-prod))
+   * [Deploying to an environment](https://github.com/NordicWayInterchange/interchange/wiki/Deploying-to-an-environment-(dev-test-prod))
 
 5. [Non-Functional Requirements](https://github.com/NordicWayInterchange/interchange/wiki/Non-functional-requirements)
