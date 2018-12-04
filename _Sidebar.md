@@ -1,9 +1,12 @@
 * Qpid
-  * [Qpid Header Exchange](https://github.com/NordicWayInterchange/interchange/wiki/Qpid-header-exchange)
-  * [Qpid Persistent Queues](https://github.com/NordicWayInterchange/interchange/wiki/Qpid-persistent-queues)
+  * [Header Exchange](https://github.com/NordicWayInterchange/interchange/wiki/Qpid-header-exchange)
+  * [Persistent Queues](https://github.com/NordicWayInterchange/interchange/wiki/Qpid-persistent-queues)
   * [Qpid C++: Sending To An Exchange](https://github.com/NordicWayInterchange/interchange/wiki/Qpid-cpp:-Sending-to-an-exchange)
   * [Exposing AMQPS on qpid](https://github.com/NordicWayInterchange/interchange/wiki/Expose-amqps-on-qpid)
   * [Access Control List](https://github.com/NordicWayInterchange/interchange/wiki/Access-control-list)
+  * [Secure Communication](https://github.com/NordicWayInterchange/interchange/wiki/Secure-communication)
+  * [Server Names (the v-host issue)](https://github.com/NordicWayInterchange/interchange/wiki/Server-names)
+  * [User Management](https://github.com/NordicWayInterchange/interchange/wiki/Server-names)
 
 * Interchange App
   * [Known Message Headers](https://github.com/NordicWayInterchange/interchange/wiki/Known-headers)
@@ -15,4 +18,3 @@
 
 * Deployment in the cloud
   * [Deploying to an environment](https://github.com/NordicWayInterchange/interchange/wiki/Deploying-to-an-environment-(dev-test-prod))
-
