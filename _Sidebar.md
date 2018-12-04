@@ -1,4 +1,4 @@
-* Qpid
+1. Qpid
   * [Header Exchange](https://github.com/NordicWayInterchange/interchange/wiki/Qpid-header-exchange)
   * [Persistent Queues](https://github.com/NordicWayInterchange/interchange/wiki/Qpid-persistent-queues)
   * [Qpid C++: Sending To An Exchange](https://github.com/NordicWayInterchange/interchange/wiki/Qpid-cpp:-Sending-to-an-exchange)
@@ -8,13 +8,13 @@
   * [Server Names (the v-host issue)](https://github.com/NordicWayInterchange/interchange/wiki/Server-names)
   * [User Management](https://github.com/NordicWayInterchange/interchange/wiki/Server-names)
 
-* Interchange App
+2. Interchange App
   * [Known Message Headers](https://github.com/NordicWayInterchange/interchange/wiki/Known-headers)
   * [Message Handling](https://github.com/NordicWayInterchange/interchange/wiki/Message-Handling)
-* Docker
+3. Docker
   * [Docker Compose](https://github.com/NordicWayInterchange/interchange/wiki/Docker-Compose)
   * [Docker Containers](https://github.com/NordicWayInterchange/interchange/wiki/Docker-Containers)
   * [Logging Service](https://github.com/NordicWayInterchange/interchange/wiki/Logging-Service)
 
-* Deployment in the cloud
+4. Deployment in the cloud
   * [Deploying to an environment](https://github.com/NordicWayInterchange/interchange/wiki/Deploying-to-an-environment-(dev-test-prod))
