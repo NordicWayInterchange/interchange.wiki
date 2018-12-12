@@ -3,10 +3,12 @@ The qpid pod persists messages that have not yet been delivered in the message d
 
 Because of the way the message database is configured by qpid, only one process can read/write to the database at a time. 
 
-A problem occurs when a client sends some messages to the broker that are stored in the database. If the pod is killed, the messages are safely stored on the persistent volume in kubernetes. However, because only one process can access the database, a lock file is created. When kubernetes spins up a new qpid-pod, it tries to load the messages from the message database, but cannot access it because of the lock file created by the previous qpid-pod. To access the stored messages the `.lck` files must be deleted, and the pod restarted. Then it will load all the messages into the right queues perfectly. We are working on this issue. 
+A problem occurs when a client sends some messages to the broker that are stored in the database. If the pod is killed, the messages are safely stored on the persistent volume in kubernetes. However, because only one process can access the database, a lock file is created. When kubernetes spins up a new qpid-pod, it tries to load the messages from the message database, but cannot access it because of the lock file created by the previous qpid-pod. To access the stored messages the `.lck` files must be deleted, and the pod restarted. Then it will load all the messages into the right queues perfectly.
+
+Our solution was to delete the `.lck` files on the startup of a new qpid pod. The files are deleted by the qpid `entrypoint.sh` if they exist.  
 
 
-The qpid broker throws the following exceptions when trying to start without having access to the message database: 
+If the `.lck` files are not deleted when a new qpid-pod is started, we get the following exception from the qpid-broker: 
 ```bash
 org.apache.qpid.server.configuration.IllegalConfigurationException: Cannot open virtual host message store:(JE 7.4.5) /work/interchange-ida.nordic-way.io/messages The environment cannot be locked for single writer access. ENV_LOCKED: The je.lck file could not be locked. Environment is invalid and must be closed.
 	at org.apache.qpid.server.virtualhost.AbstractVirtualHost.validateMessageStoreCreation(AbstractVirtualHost.java:562)
@@ -42,3 +44,6 @@ Caused by: com.sleepycat.je.EnvironmentLockedException: (JE 7.4.5) /work/interch
 	at org.apache.qpid.server.virtualhost.AbstractVirtualHost.validateMessageStoreCreation(AbstractVirtualHost.java:558)
 	... 18 common frames omitted
 ```
+
+
+Deleting the `.lck` files seems to solve our issue. 
