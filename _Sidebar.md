@@ -22,3 +22,4 @@
    * [Persistent Queues in Kubernetes](https://github.com/NordicWayInterchange/interchange/wiki/Persistent-queues-in-Kubernetes)
 
 5. [Non-Functional Requirements](https://github.com/NordicWayInterchange/interchange/wiki/Non-functional-requirements)
+  * [Performance testing](https://github.com/NordicWayInterchange/interchange/wiki/Performance-testing)
