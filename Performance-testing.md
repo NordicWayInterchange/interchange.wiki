@@ -1,4 +1,8 @@
-Performance testing
+Two scripts have been written to parse the logfiles. 
+
+`interchange_performance.py` outputs statistics for the interchange logs
+
+`postgis_performance.py` outputs statistics for the postgis logs. Note that the postgis logs only log queries that took longer than 10 ms to finish. 
 
 
 ### Testing against ixn-test release, fixed lat/lon
@@ -20,3 +24,11 @@ Performance testing
 | Min: 114 <br> Max: 13606 <br> Median: 10564 <br> Mean: 9418.777     | 2000              | Random lat/lon |
 | Min: 108 <br> Max: 18397 <br> Median: 14359.5 <br> Mean: 12371.17   | 2000              | Random lat/lon |
 | Min: 147 <br> Max: 14456 <br> Median: 10932 <br> Mean: 9433.734     | 2000              | Random lat/lon |
+
+
+### Complete logs for test against ixn-test, 3 ixn, 3 postgis
+| Total send-receive                              | Interchange app message processing                                                | Postgis lookup                                                                                                            |
+|--------------------------------------------------|-----------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------|
+| Min: 4359 <br> Max: 21341 <br> Median: 12754 <br> Mean: 12881.4 | min: 4 ms <br> max: 817 ms <br> avg: 10.6069277108 ms <br> median: 8.0 ms   | Number of loglines: 10 <br> min: 10.214 ms <br> max: 75.376 ms <br> avg: 19.7862 ms <br> median: 12.238 ms           |
+|                                                  | min: 5 ms <br>  max: 329 ms <br>  avg: 8.90440060698 ms <br> median: 7.0 ms | Number of loglines: 453 <br> min: 10.097 ms <br>  max: 322.761 ms <br>  avg: 17.3676953642 ms <br> median: 14.715 ms |
+|                                                  | min: 6 ms <br> max: 673 ms <br> avg: 18.6336779911 ms <br> median: 16.0 ms  | Number of loglines: 40 <br> min: 10.038 ms <br> max: 60.794 ms <br>  avg: 14.441825 ms <br> median: 12.523 ms        |
