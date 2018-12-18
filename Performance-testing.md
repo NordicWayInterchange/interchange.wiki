@@ -70,4 +70,15 @@ Variables:
 ### 2000 messages, sent continuously
 Increasing the number of interchange apps seems to give a clear improvement from 1 to 3 interchange apps, but from 3 to 6 there is no improvement, and in fact using 6 interchange apps seems to do worse than 3 interchange apps. Increasing form 6 to 20 interchange apps considerably worsened the latency. 
 
+Comparing 1ixn and 3ixn      |  Comparing 1ixn, 3ixn and 6ixn
+:---------------------------:|:-------------------------------:
+<img src="https://github.com/NordicWayInterchange/interchange/blob/ytelsestesting/graphs/compare_1ixn_3ixn.png" width="500" height="350"/>  |  <img src="https://github.com/NordicWayInterchange/interchange/blob/ytelsestesting/graphs/compare_1ixn_3ixn_6ixn.png" width="550" height="350"/>
+
+Comparing 1ixn, 3ixn, 6ixn and 20ixn  |  Comparing 
+:------------------------------------:|:-------------------------:
+<img src="https://github.com/NordicWayInterchange/interchange/blob/ytelsestesting/graphs/compare_1ixn_3ixn_6ixn_20ixn.png" width="500" height="350"/>  |  comparing
+
+ 
+
+
 The latency seems to be the same(at least very similar) for persistent and non-persistent queues. 
