@@ -31,7 +31,7 @@ Variables:
 |----------------------------------|--------|
 | Increase qpid memory to 6 G      |        |
 | Increase qpid memory to 12 G     |        |
-| Persistent queues                | Testing; using 3 ixn       |
+| Persistent queues                | Done; using 3 ixn       |
 | Scaling the system; 1 ixn        | Done   |
 | Scaling the system; 3 ixn        | Done   |
 | Scaling the system; 6 ixn        | Done   |
