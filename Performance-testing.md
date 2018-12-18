@@ -66,6 +66,19 @@ Variables:
 
 ## Results
 
+
+### 2000 messages, sent continuously
+Increasing the number of interchange apps seems to give a clear improvement from 1 to 3 interchange apps, but from 3 to 6 there is no improvement, and in fact using 6 interchange apps seems to do worse than 3 interchange apps. Increasing form 6 to 20 interchange apps considerably worsened the latency. 
+
+The latency seems to be the same for persistent and non-persistent queues. 
+
+
+
+
+
+
+
+
 ### Testing against ixn-test release, fixed lat/lon
 | Results  (in ms)                                                     | Messages received | Lat/lon    |
 |----------------------------------------------------------------------|-------------------|------------|
