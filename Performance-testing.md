@@ -5,6 +5,67 @@ Two scripts have been written to parse the logfiles.
 `postgis_performance.py` outputs statistics for the postgis logs. Note that the postgis logs only log queries that took longer than 10 ms to finish. 
 
 
+## What we will test
+
+Scenarios:
+- Sending 2000 messages sequential
+- Send 1 message, receive 1 message, 2000 times. 
+
+Variables:
+- Increase qpid memory to 6 G
+- Increase qpid memory to 12 G
+- Persistent queues
+- Scaling the system; 1 ixn
+- Scaling the system; 3 ixn 
+- Scaling the system; 6 ixn
+- Scaling the system; 20 ixn. 
+- Without gis 
+- With gis 
+
+<table>
+
+<tr><th>Sending 2000 messages sequential </th><th>Send 1 message, receive 1 message, 2000 times.</th></tr>
+<tr><td> 
+
+| What are we testing              | Status |
+|----------------------------------|--------|
+| Increase qpid memory to 6 G      |        |
+| Increase qpid memory to 12 G     |        |
+| Persistent queues                |        |
+| Scaling the system; 1 ixn        | Done   |
+| Scaling the system; 3 ixn        | Done   |
+| Scaling the system; 6 ixn        | Done   |
+| Scaling the system; 20 ixn       | Done   |
+| Without gis                      |        |
+| With gis                         |        |
+
+</td>
+
+<td>
+
+| What are we testing              | Status |
+|----------------------------------|--------|
+| Increase qpid memory to 6 G      |        |
+| Increase qpid memory to 12 G     |        |
+| Persistent queues                |        |
+| Scaling the system; 1 ixn        | Testing   |
+| Scaling the system; 3 ixn        |        |
+| Scaling the system; 6 ixn        |        |
+| Scaling the system; 20 ixn       |        |
+| Without gis                      |        |
+| With gis                         |        |
+
+</td></tr>
+</table>
+
+
+
+
+
+
+
+## Results
+
 ### Testing against ixn-test release, fixed lat/lon
 | Results  (in ms)                                                     | Messages received | Lat/lon    |
 |----------------------------------------------------------------------|-------------------|------------|
