@@ -21,6 +21,7 @@ Variables:
 - Scaling the system; 20 ixn. 
 - Without gis 
 - With gis 
+- With different Java garbage collectors
 
 <table>
 
