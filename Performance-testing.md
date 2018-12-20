@@ -60,6 +60,12 @@ Variables:
 </table>
 
 
+|Variables    |Test scenario|Status|Average of 5 runs|
+|-------------|-------------|------|-----------------|
+| No postgis  |3 ixn, default GC, default memory | Done | min: 540.6 ms <br> max: 14037.2 ms <br> avg: 9771.8612 ms <br> median: 11327.2 ms <br> message loss: 0 |
+| 1 postgis   | 3 ixn, default GC, default mem, 1 postgis | Done | min: 166.4 ms <br> max: 12333.4 ms <br> avg: 8554.8824 ms <br> median: 9894.4 ms <br> message loss: 0 |
+| 3 postgis   | 3 ixn, default GC, default mem, 3 postgis | Done | min: 747.8 ms <br> max: 16339.0 ms <br> avg: 10893.5151 ms <br> median: 11779.5 ms <br> message loss: 0 |
+| Qpid default memory | 3 ixn, default GC, default mem, 1 postgis | Done | min: 1291.0 ms <br> max: 17185.0 ms <br> avg: 10884.2971 ms <br> median: 11421.3 ms <br> message loss: 0 |
 
 
 
