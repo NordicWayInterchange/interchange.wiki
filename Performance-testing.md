@@ -35,6 +35,15 @@ Variables:
 | Qpid Default gc | 3 ixn, default GC, default mem, 1 potsgis | Done | min: 1291.0 ms <br> max: 17185.0 ms <br> avg: 10884.2971 ms <br> median: 11421.3 ms <br> message loss: 0 |
 | Qpid G1 gc | 3 ixn, G1 GC, default mem, 1 posgis | Done | min: 943.0 ms <br> max: 12344.4 ms <br> avg: 8090.2474 ms <br> median: 8672.2 ms <br> message loss: 0 |
 | 1 interchange pod | 1 ixn, default GC, default mem, 1 postgis | Done | min: 772.2 ms <br> max: 28176.8 ms <br> avg: 14937.8487 ms <br> median: 14510.8 ms <br> message loss: 0 |
+| 2 interchange pods | 2 ixn, default GC, default mem, 1 postgis | Done | min: 147.0 ms <br> max: 14670.4 ms <br> avg: 8631.0004 ms <br> median: 8612.2 ms <br> message loss: 0 |
+| 3 interchange pods | 3 ixn, default GC, default mem, 1 postgis | Done | min: 166.2 ms <br> max: 16325.0 ms <br> avg: 10311.0847 ms <br> median: 10704.3 ms <br> message loss: 0 |
+| 6 interchange pods | 6 ixn, default GC, default mem, 1 postgis | Done | min: 412.8 ms <br> max: 18222.4 ms <br> avg: 11769.4017 ms <br> median: 12805.6 ms <br> message loss: 0 |
+| 20 interchange pods | 20 ixn, default GC, default mem, 1 postgis | Done | min: 4500.4 ms <br> max: 27244.0 ms <br> avg: 18662.2623 ms <br> median: 19691.8 ms <br> message loss: 0 |
+
+
+
+
+
 
 
 
