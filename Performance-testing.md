@@ -23,42 +23,6 @@ Variables:
 - With gis 
 - With different Java garbage collectors
 
-<table>
-
-<tr><th>Sending 2000 messages sequential </th><th>Send 1 message, receive 1 message, 2000 times.</th></tr>
-<tr><td> 
-
-| What are we testing              | Status |
-|----------------------------------|--------|
-| Increase qpid memory to 6 G      |        |
-| Increase qpid memory to 12 G     |        |
-| Persistent queues                | Done; using 3 ixn       |
-| Scaling the system; 1 ixn        | Done   |
-| Scaling the system; 3 ixn        | Done   |
-| Scaling the system; 6 ixn        | Done   |
-| Scaling the system; 20 ixn       | Done   |
-| Without gis                      |        |
-| With gis                         |        |
-
-</td>
-
-<td>
-
-| What are we testing              | Status |
-|----------------------------------|--------|
-| Increase qpid memory to 6 G      |        |
-| Increase qpid memory to 12 G     |        |
-| Persistent queues                |        |
-| Scaling the system; 1 ixn        | Testing   |
-| Scaling the system; 3 ixn        |        |
-| Scaling the system; 6 ixn        |        |
-| Scaling the system; 20 ixn       |        |
-| Without gis                      |        |
-| With gis                         |        |
-
-</td></tr>
-</table>
-
 
 |Variables    |Test scenario|Status|Average of 5 runs|
 |-------------|-------------|------|-----------------|
@@ -66,6 +30,14 @@ Variables:
 | 1 postgis   | 3 ixn, default GC, default mem, 1 postgis | Done | min: 166.4 ms <br> max: 12333.4 ms <br> avg: 8554.8824 ms <br> median: 9894.4 ms <br> message loss: 0 |
 | 3 postgis   | 3 ixn, default GC, default mem, 3 postgis | Done | min: 747.8 ms <br> max: 16339.0 ms <br> avg: 10893.5151 ms <br> median: 11779.5 ms <br> message loss: 0 |
 | Qpid default memory | 3 ixn, default GC, default mem, 1 postgis | Done | min: 1291.0 ms <br> max: 17185.0 ms <br> avg: 10884.2971 ms <br> median: 11421.3 ms <br> message loss: 0 |
+| Qpid 6GB memory | 3 ixn, default GC, 6G memory, 1 postgis | Done | min: 1307.0 ms <br> max: 19461.8 ms <br> avg: 11983.6293 ms <br> median: 11953.6 ms <br> message loss: 0 |
+| Qpid 12 GB memory | 3 ixn, default GC, 12G memory, 1 postgis | Done | min: 1315.6 ms <br> max: 13239.0 ms <br> avg: 8831.4873 ms <br> median: 9552.6 ms <br> message loss: 0 |
+| Qpid Default gc | 3 ixn, default GC, default mem, 1 potsgis | Done | min: 1291.0 ms <br> max: 17185.0 ms <br> avg: 10884.2971 ms <br> median: 11421.3 ms <br> message loss: 0 |
+| Qpid G1 gc | 3 ixn, G1 GC, default mem, 1 posgis | Done | min: 943.0 ms <br> max: 12344.4 ms <br> avg: 8090.2474 ms <br> median: 8672.2 ms <br> message loss: 0 |
+| 1 interchange pod | 1 ixn, default GC, default mem, 1 postgis | Done | min: 772.2 ms <br> max: 28176.8 ms <br> avg: 14937.8487 ms <br> median: 14510.8 ms <br> message loss: 0 |
+
+
+
 
 
 
