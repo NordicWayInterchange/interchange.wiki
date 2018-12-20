@@ -29,17 +29,47 @@ Variables:
 ### 2000 messages, sent continuously
 Increasing the number of interchange apps seems to give a clear improvement from 1 to 3 interchange apps, but from 3 to 6 there is no improvement, and in fact using 6 interchange apps seems to do worse than 3 interchange apps. Increasing form 6 to 20 interchange apps considerably worsened the latency. 
 
-![Comparing latency when using 0, 1 and 3 postgis pods ](https://github.com/NordicWayInterchange/interchange/blob/ytelsestesting/graphs/0_1_3_postgis.png)
-
-![Comparing latency when using qpid with default (1.5 GB), 6 GB or 12 GB memory](https://github.com/NordicWayInterchange/interchange/blob/ytelsestesting/graphs/0_6_12_gb_memory.png)
-
-![Comparing latency when scaling interchange app to 1, 2, 3, 6 and 20 pods](https://github.com/NordicWayInterchange/interchange/blob/ytelsestesting/graphs/1_2_3_6_20_ixn.png)
-
-![Comparing latency wen using Qpid default garbage collector or G1](https://github.com/NordicWayInterchange/interchange/blob/ytelsestesting/graphs/default_g1_gc.png)
- 
 
 
-The latency seems to be the same(at least very similar) for persistent and non-persistent queues. 
+<table>
+
+<tr>
+<td>
+<img src="https://github.com/NordicWayInterchange/interchange/blob/ytelsestesting/graphs/0_1_3_postgis.png">
+</td>
+<td>
+Comparing latency when using 0, 1 and 3 postgis pods
+</td>
+</tr>
+
+
+<tr>
+<td>
+<img src="https://github.com/NordicWayInterchange/interchange/blob/ytelsestesting/graphs/0_6_12_gb_memory.png">
+</td>
+<td>
+Comparing latency when using qpid with default (1.5 GB), 6 GB or 12 GB memory
+</td>
+</tr>
+
+<tr>
+<td>
+<img src="https://github.com/NordicWayInterchange/interchange/blob/ytelsestesting/graphs/1_2_3_6_20_ixn.png">
+</td>
+<td>
+Comparing latency when scaling interchange app to 1, 2, 3, 6 and 20 pods
+</td>
+</tr>
+
+<tr>
+<td>
+<img src="https://github.com/NordicWayInterchange/interchange/blob/ytelsestesting/graphs/default_g1_gc.png">
+</td>
+<td>
+Comparing latency wen using Qpid default garbage collector or G1
+</td>
+ </tr>
+</table>
 
 
 ## Data 
