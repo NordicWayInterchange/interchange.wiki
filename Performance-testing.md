@@ -23,6 +23,22 @@ Variables:
 - With gis 
 - With different Java garbage collectors
 
+## Results
+
+
+### 2000 messages, sent continuously
+Increasing the number of interchange apps seems to give a clear improvement from 1 to 3 interchange apps, but from 3 to 6 there is no improvement, and in fact using 6 interchange apps seems to do worse than 3 interchange apps. Increasing form 6 to 20 interchange apps considerably worsened the latency. 
+
+
+ 
+
+
+The latency seems to be the same(at least very similar) for persistent and non-persistent queues. 
+
+
+## Data 
+### Continuous sending 
+Datex message sent continuously to the `ixn-test` environment. 
 
 |Variables    |Test scenario|Status|Average of 5 runs|
 |-------------|-------------|------|-----------------|
@@ -52,14 +68,4 @@ Variables:
 
 
 
-## Results
 
-
-### 2000 messages, sent continuously
-Increasing the number of interchange apps seems to give a clear improvement from 1 to 3 interchange apps, but from 3 to 6 there is no improvement, and in fact using 6 interchange apps seems to do worse than 3 interchange apps. Increasing form 6 to 20 interchange apps considerably worsened the latency. 
-
-
- 
-
-
-The latency seems to be the same(at least very similar) for persistent and non-persistent queues. 
