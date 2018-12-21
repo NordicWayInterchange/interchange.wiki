@@ -31,44 +31,32 @@ Increasing the number of interchange apps seems to give a clear improvement from
 
 
 
-<table>
-
-<tr>
-<td>
+<table class="image">
+<caption align="bottom">Comparing latency when using 0, 1 and 3 postgis pods</caption>
+<tr><td>
 <img src="https://github.com/NordicWayInterchange/interchange/blob/ytelsestesting/graphs/0_1_3_postgis.png">
-</td>
-<td>
-Comparing latency when using 0, 1 and 3 postgis pods
-</td>
-</tr>
+</td></tr>
+</table>
 
-
-<tr>
-<td>
+<table class="image">
+<caption align="bottom">Comparing latency when using qpid with default (1.5 GB), 6 GB or 12 GB memory</caption>
+<tr><td>
 <img src="https://github.com/NordicWayInterchange/interchange/blob/ytelsestesting/graphs/0_6_12_gb_memory.png">
-</td>
-<td>
-Comparing latency when using qpid with default (1.5 GB), 6 GB or 12 GB memory
-</td>
-</tr>
+</td></tr>
+</table>
 
-<tr>
-<td>
+<table class="image">
+<caption align="bottom">Comparing latency when scaling interchange app to 1, 2, 3, 6 and 20 pods</caption>
+<tr><td>
 <img src="https://github.com/NordicWayInterchange/interchange/blob/ytelsestesting/graphs/1_2_3_6_20_ixn.png">
-</td>
-<td>
-Comparing latency when scaling interchange app to 1, 2, 3, 6 and 20 pods
-</td>
-</tr>
+</td></tr>
+</table>
 
-<tr>
-<td>
+<table class="image">
+<caption align="bottom">Comparing latency wen using Qpid default garbage collector or G1</caption>
+<tr><td>
 <img src="https://github.com/NordicWayInterchange/interchange/blob/ytelsestesting/graphs/default_g1_gc.png">
-</td>
-<td>
-Comparing latency wen using Qpid default garbage collector or G1
-</td>
- </tr>
+</td></tr>
 </table>
 
 
