@@ -27,23 +27,12 @@ Variables:
 
 
 ### 2000 messages, sent continuously
-Increasing the number of interchange apps seems to give a clear improvement from 1 to 3 interchange apps, but from 3 to 6 there is no improvement, and in fact using 6 interchange apps seems to do worse than 3 interchange apps. Increasing form 6 to 20 interchange apps considerably worsened the latency. 
 
+When messages are sent continuously, the growth of latency as the number of messages increase indicates that there is a bottle neck somewhere where messages are piling up. 
 
+One possible bottle neck is the interchange app. It is possible that the interchange app cannot read messages fast enough from `onramp`. To test this, we tried a different number of interchange apps, from 1 to 20, to see if this would lower the latency. In theory having several interchange apps to read from the `onramp` queue would mean that we could process a number of messages simultaneously.  As expected, scaling up from one to two interchange apps visibly improved the latency, and scaling to three and six interchange apps still had better latency than 1 interchange app. However, this improvement in latency was not linear, and the latency was in fact much worse if the number of interchange apps was very high. The lowest latency was achieved by using only two interchange apps. If this is because using two interchange apps is the most efficient, or if this was the number of interchange apps that worked best in the defined scenario, is difficult to tell and would require further experiments.
 
-<table class="image">
-<caption align="bottom">Comparing latency when using 0, 1 and 3 postgis pods</caption>
-<tr><td>
-<img src="https://github.com/NordicWayInterchange/interchange/blob/ytelsestesting/graphs/0_1_3_postgis.png">
-</td></tr>
-</table>
-
-<table class="image">
-<caption align="bottom">Comparing latency when using qpid with default (1.5 GB), 6 GB or 12 GB memory</caption>
-<tr><td>
-<img src="https://github.com/NordicWayInterchange/interchange/blob/ytelsestesting/graphs/0_6_12_gb_memory.png">
-</td></tr>
-</table>
+Scaling the number of interchange apps also lead to more variation in latency between adjacent messages. This is likely because the messages are read from onramp in the order they arrived, but because there are multiple interchange apps processing them, with various delay, they are not always given to the output exchange in the order they arrived. It can also indicate that the pods are competing for access to write to the exchange, causing some messages to have an increased delay. As shown in the graph, with a higher number of interchange apps in use there is greater variation in the order the messages arrive in, causing more noise in the graph. 
 
 <table class="image">
 <caption align="bottom">Comparing latency when scaling interchange app to 1, 2, 3, 6 and 20 pods</caption>
@@ -52,12 +41,40 @@ Increasing the number of interchange apps seems to give a clear improvement from
 </td></tr>
 </table>
 
+Another possible bottle neck is the PostGIS database since each message lat/lon has to be queried against the database. When sending 2000 messages continuously, around 25% of the queries took longer than 10 ms to complete. A concern was that the interchange apps were competing for access to the database, and in an attempt to combat this we tried to scale the number of PostGIS pods. Based on our experiments, 1 PostGIS database performed very similar to having no PostGIS database, as shown by the small distance between them in the graph. However, scaling up to three PostGIS pods increased the latency. Again, there seems to be no direct relationship between scaling the PostGIS service and lowered latency. 
+
+An increase in the amount of postgis pods also lead to higher variation in the latency between adjacent messages, compared to having no PostGIS or one PostGIS.  This further indicates that there is something blocking the services as they are scaled up.
+
 <table class="image">
-<caption align="bottom">Comparing latency wen using Qpid default garbage collector or G1</caption>
+<caption align="bottom">Comparing latency when using 0, 1 and 3 postgis pods</caption>
+<tr><td>
+<img src="https://github.com/NordicWayInterchange/interchange/blob/ytelsestesting/graphs/0_1_3_postgis.png">
+</td></tr>
+</table>
+
+Increasing the memory of Qpid also seems to have had a positive effect on the latency. 
+The default memory of Qpid is 1.5 GB, and so we also experimented with 6GB and 12GB. 
+
+
+<table class="image">
+<caption align="bottom">Comparing latency when using qpid with default (1.5 GB), 6 GB or 12 GB memory</caption>
+<tr><td>
+<img src="https://github.com/NordicWayInterchange/interchange/blob/ytelsestesting/graphs/0_6_12_gb_memory.png">
+</td></tr>
+</table>
+
+Since the shape of many of our plots was very ‘staircase’-like, we had a suspicion that the Qpid garbage collector might be playing a role in our latency measures. We therefore also experimented with a different garbage collector than the Qpid standard. This also seems to have had a positive effect on latency. 
+
+<table class="image">
+<caption align="bottom">Comparing latency when using Qpid default garbage collector or G1</caption>
 <tr><td>
 <img src="https://github.com/NordicWayInterchange/interchange/blob/ytelsestesting/graphs/default_g1_gc.png">
 </td></tr>
 </table>
+
+
+In an attempt to find the optimal combination of variables, we tried to combine the best results of all the scenarios into a new scenario and test latency against this. This did not do better than any of the scenarios we had previously tried, and in fact did worse than many. This shows that the combination of variables is important, and that further experiments can be done on this. 
+
 
 
 ## Data 
