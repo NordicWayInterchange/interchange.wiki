@@ -73,7 +73,16 @@ Since the shape of many of our plots was very ‘staircase’-like, we had a sus
 </table>
 
 
-In an attempt to find the optimal combination of variables, we tried to combine the best results of all the scenarios into a new scenario and test latency against this. This did not do better than any of the scenarios we had previously tried, and in fact did worse than many. This shows that the combination of variables is important, and that further experiments can be done on this. 
+In an attempt to find the optimal combination of variables, we tried to combine the best results of all the scenarios into a new scenario and test latency against this. This did not do better than any of the scenarios we had previously tried, and in fact did worse than many. This shows that the combination of variables is important, and that further experiments can be done on this. Notice that the combination of all the best scenarios is represented by the blue line. 
+
+<table class="image">
+<caption align="bottom">Comparing the best performing scenarios</caption>
+<tr><td>
+<img src="https://github.com/NordicWayInterchange/interchange/blob/ytelsestesting/graphs/best_of_the_best.png">
+</td></tr>
+</table>
+
+
 
 
 
