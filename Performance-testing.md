@@ -111,13 +111,15 @@ Datex message sent continuously to the `ixn-test` environment.
 
 
 ### Send 1 message, receive 1 message, 2000 times
-Datex message sent continuously to the `ixn-dev` environment. 
+Next Datex message is sent after the previous message is received using the `ixn-dev` environment.
 
 |Variables    |Test scenario|Status|Average of 5 runs|
 |-------------|-------------|------|-----------------|
 | 1 ixn |1 ixn, default GC, default memory | Done | min: 50 ms<br> max: 806 ms<br> avg: 61.0794 ms<br> median: 59.0 ms<br> message loss: 0 |
-
-
+| 3 ixn |3 ixn, default GC, default memory | Done | min: 50 ms<br> max: 814 ms<br> avg: 65.2151 ms<br> median: 60.0 ms<br> message loss: 0 |
+| No postgis |1 ixn, default GC, default memory | Done | min: 49 ms<br> max: 2879 ms<br> avg: 68.2519 ms<br> median: 55.0 ms <br> message loss: 0 |
+| UseG1GC | 1 ixn, G1 GC, default memory | Done | 
+min: 52 ms <br>max: 666 ms <br>avg: 64.4221 ms <br>median: 62.0 ms <br> message loss: 0 |
 
 
 
