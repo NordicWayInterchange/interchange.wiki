@@ -110,6 +110,18 @@ Datex message sent continuously to the `ixn-test` environment.
 
 
 
+### Send 1 message, receive 1 message, 2000 times
+Datex message sent continuously to the `ixn-dev` environment. 
+
+|Variables    |Test scenario|Status|Average of 5 runs|
+|-------------|-------------|------|-----------------|
+| 1 ixn |1 ixn, default GC, default memory | Done | min: 50 ms<br> max: 806 ms<br> avg: 61.0794 ms<br> median: 59.0 ms<br> message loss: 0 |
+
+
+
+
+
+
 
 
 
