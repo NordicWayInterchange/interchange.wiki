@@ -83,7 +83,11 @@ In an attempt to find the optimal combination of variables, we tried to combine 
 </table>
 
 
+### Send 1 message, receive 1 message, 2000 times
 
+Running this scenario with one client does not reveal any performance issues, hence the tuning does not give a notable effect. The median latency lies between 55 and 62 ms when running with different tuning options. 
+
+The test can be expanded to run multiple clients simultaneously from different client machines.
 
 
 ## Data 
