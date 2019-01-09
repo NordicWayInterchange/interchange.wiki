@@ -23,3 +23,5 @@
 
 5. [Non-Functional Requirements](https://github.com/NordicWayInterchange/interchange/wiki/Non-functional-requirements)
    * [Performance testing](https://github.com/NordicWayInterchange/interchange/wiki/Performance-testing)
+
+6. [Geohash](https://github.com/NordicWayInterchange/interchange/wiki/Geohash)
