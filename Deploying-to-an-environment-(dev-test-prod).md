@@ -9,37 +9,42 @@ must have both the bitbucket k8s repo and the GitHub interchange repo on your lo
 will have to reference it in the upgrade/install command
 
 ### Deploying a release to an environment
-1. If this is the first release, qpid must be instantiated with a server certificate and key. We therefore start by creating the server certificate and the sample user keys, specifying the server CN argument: 
+1. If this is the first release, the first step is generating the qpid server certifiate and server key. Run the `qpid/.generate-keys.sh` scrips to automatically generate the server certificate and key, along with the certificates and keys for two dummy users.
 ```bash
 $ SERVER_CN="interchange-dev.nordic-way.io" ./generate-keys.sh
 ```
 
-2. Create a values.yaml file that specifies the release. 
-Make sure that the `external_name` is equal to the CN on the server certificate. 
-In the values-file, the `external_name` will become the v-host name on the qpid server.
-Because of this, the `external_name` must match the CN of the server certificate, otherwise we will not be able to connect. 
+2. The `values.yaml` file will specify the release in detail. Here you define the image tags for the docker containers that will run in the cluster, the users and their queues with filters. Here we also specify the `vhost` name of the qpid server. This is defined in `external_name`. It is very important that the `vhost`-name(external name) exactly matches the common name(CN) of the qpid server certificate. If it does not match, we will not be able to connect to the qpid server. For example, if the qpid server certificate CN is `interchange-dev.nordic-way.io`, then the external name must be the same:
 ```yaml
 external_name: interchange-dev.nordic-way.io
 ```
 
-2. If the appropriate namespace has not been created, create a namespace for the release
+3. We are now ready to release to the kubernetes cluster. If the appropriate namespace for the release has not been created, create a namespace using:
 ```bash
-$ kubectl create ns dev
+$ kubectl create ns example_namespace
 ``` 
 
-3. If this is the first release a secret for the namespace must be created.
+4. **Important**: If this is the first release a secret for the namespace must be created using the server key and certificate.
 ```bash
-$ kubectl -n dev create secret generic --from-file=../interchange/tmp/keys qpid
+$ kubectl -n dev create secret generic --from-file=path/to/server/certificate/and/key/ qpid
 ```
+5. If this is not the first release and you are trying to connect to qpid using keys downloaded from the storage in Google Cloud, you will have to generate a secret with these files in the same mannes as above. Make sure that the names of the downloaded files match exactly the file names provided to qpid in `interchange/helm/interchange/values.yaml`, that is `server.key` and `server.crt`. The qpid `entrypoint.sh` relies upon these files to initiate the qpid server, and if the key and crt names in the secret does  not match those expected by the qpid server, the release with crash. 
 
-5. List releases deployed to a cluster
+6. To list the releases deployed to a cluster, use: 
 ```bash
 $ helm list
 ```
 Use the output of the "helm list" command to determine the name of the release
 and the namespace it's deployed to, to run an upgrade command.
 
-4. Apply the changes to the selected namespace with an appropriate name. When creating a new release, we name it by following the naming convention _ixn-namespace_, for example:  `ixn-dev`, `ixn-test`, `ixn-prod`. 
+7. You can check the status of your release by running: 
+```bash
+$ helm status release-name
+```
+
+8. To create a first release, select the appropriate namespace, or create a new one if needed. Please name the release by following the naming convention of _ixn-namespace_, for example:  `ixn-dev`, `ixn-test`, `ixn-prod`. 
+
+8. To upgrade(or create) a release, used `helm upgrade`.
 
 ```
 helm upgrade \                          # perform an upgrade
@@ -55,7 +60,7 @@ for example
 $ helm upgrade --install --namespace dev ixn-dev ../interchange/helm/interchange -f values-ixn-dev.yml
 ```
 
-5. To see running services in the dev environment, use 
+7. To see running services in the dev environment, use 
 ```bash
 $ kubectl -n dev get services
 ```
