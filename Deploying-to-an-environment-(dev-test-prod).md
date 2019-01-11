@@ -3,7 +3,6 @@
 |ixn-dev|ixn-test|ixn-prod| 
 |-------|--------|--------|
 
-
 To perform upgrades/installs of the Nordic Way Interchange Helm chart, you
 must have both the bitbucket k8s repo and the GitHub interchange repo on your local machine, and
 will have to reference it in the upgrade/install command
