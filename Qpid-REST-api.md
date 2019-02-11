@@ -8,4 +8,4 @@ For example:
 ```
  curl -v -u interchange:12345678  --header "Content-Type: application/json" --request PUT --data '{"name":"test_queue", "durable":true}' http://localhost:8080/api/latest/queue/default/qpid.test.io/
 ```
-Created a new queue on the broker called myqueue. 
+Created a new queue on the broker called `test_queue`. 
