@@ -10,7 +10,12 @@ For example:
 ```
 Created a new queue on the broker called `test_queue`. 
 
-2. Deleting all messages form a queue
+### 2. Deleting all messages form a queue
 ```
 curl -v -u interchange:12345678 --request POST --data '{}' http://localhost:8080/api/latest/queue/default/qpid.test.io/onramp/clearQueue
+```
+
+### 3. Binding a queue to an exchange
+```
+curl -v -u interchange:12345678 --request POST --data '{"destination":"test_queue", "bindingKey":"where1", "arguments":{"x-filter-jms-selector":"where1='NO'"}}' http://localhost:8080/api/latest/exchange/default/qpid.test.io/nwEx/bind
 ```
