@@ -8,11 +8,12 @@
    * [Secure Communication](https://github.com/NordicWayInterchange/interchange/wiki/Secure-communication)
    * [Server Names (the v-host issue)](https://github.com/NordicWayInterchange/interchange/wiki/Server-names)
    * [User Management](https://github.com/NordicWayInterchange/interchange/wiki/Server-names)
-   * [REST api](https://github.com/NordicWayInterchange/interchange/wiki/Qpid-REST-api)
+   * [Qpid REST api](https://github.com/NordicWayInterchange/interchange/wiki/Qpid-REST-api)
 
 2. Interchange App
    * [Known Message Headers](https://github.com/NordicWayInterchange/interchange/wiki/Known-headers)
    * [Message Handling](https://github.com/NordicWayInterchange/interchange/wiki/Message-Handling)
+   * [Interchange REST api](https://github.com/NordicWayInterchange/interchange/wiki/Interchange-REST-api)
 3. Docker
    * [Docker Compose](https://github.com/NordicWayInterchange/interchange/wiki/Docker-Compose)
    * [Docker Containers](https://github.com/NordicWayInterchange/interchange/wiki/Docker-Containers)
