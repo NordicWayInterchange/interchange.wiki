@@ -7,7 +7,7 @@
    * [Access Control List](https://github.com/NordicWayInterchange/interchange/wiki/Access-control-list)
    * [Secure Communication](https://github.com/NordicWayInterchange/interchange/wiki/Secure-communication)
    * [Server Names (the v-host issue)](https://github.com/NordicWayInterchange/interchange/wiki/Server-names)
-   * [User Management](https://github.com/NordicWayInterchange/interchange/wiki/Server-names)
+   * [User Management](https://github.com/NordicWayInterchange/interchange/wiki/User%20Management)
    * [Qpid REST api](https://github.com/NordicWayInterchange/interchange/wiki/Qpid-REST-api)
 
 2. Interchange App
