@@ -27,3 +27,5 @@
    * [Performance testing](https://github.com/NordicWayInterchange/interchange/wiki/Performance-testing)
 
 6. [Geohash](https://github.com/NordicWayInterchange/interchange/wiki/Geohash)
+
+7. [Advanced Interface: Federation](https://github.com/NordicWayInterchange/interchange/wiki/Advanced-interface:-Federation)
