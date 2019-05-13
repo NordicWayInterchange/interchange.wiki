@@ -29,4 +29,4 @@
 6. [Geohash](https://github.com/NordicWayInterchange/interchange/wiki/Geohash)
 
 7. [Advanced Interface: Federation]()
-   * [Federation Components]()
+   * [Federation Components](https://github.com/NordicWayInterchange/interchange/wiki/Federation-Components)
