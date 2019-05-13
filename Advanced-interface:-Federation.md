@@ -1,6 +1,6 @@
 ## Components
 
-![Federated Interchange Architecture](Interchange architecture.jpg)
+![Federated Interchange Architecture](https://github.com/NordicWayInterchange/interchange/blob/federation-protocol/Interchange%20architecture.jpg)
 
 * Interchange App
 * Routing Configurer
