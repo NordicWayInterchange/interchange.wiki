@@ -4,7 +4,7 @@
 
 ### Interchange App
 
-Duplicates messages with lat long that maps to more than one country. Enriches messages messages with country code.
+Enriches messages with a country code based on the latitude and longitude, and duplicates them if the coordinate maps to more than one country.
 
 ### Message Broker
 Apache Qpid
@@ -12,7 +12,7 @@ Apache Qpid
 ### Neighbour Discoverer
 An http client that is responsible for discovering new interchanges and performing capability exchange and subscription requests. 
 
-* Performs capability exchange with neighbouring interchanges with unknown capabilities, and receives te capabilities of the neighbour in the post response. 
+* Performs capability exchange with neighbouring interchanges with unknown capabilities, and receives the capabilities of the neighbour in the post response. 
 * Posts subscription requests to remote neighbours and follows up on these by polling for the status of the subscriptions.
 * Monitors the intersection of local service provider capabilities and subscriptions with remote interchange capabilities and subscriptions, and posts updated capabilities and subscription requests to neighbours when this intersection changes. 
 * Actively maintains an up-to-date representation of the network. 
