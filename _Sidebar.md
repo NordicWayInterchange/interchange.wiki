@@ -28,6 +28,6 @@
 
 6. [Geohash](https://github.com/NordicWayInterchange/interchange/wiki/Geohash)
 
-7. [Advanced Interface: Federation](https://github.com/NordicWayInterchange/interchange/wiki/Advanced-interface:-Federation)
+7. Advanced Interface: Federation
    * [Federation Components](https://github.com/NordicWayInterchange/interchange/wiki/Federation-Components)
    * [Control channel: Interchange to Interchange](https://github.com/NordicWayInterchange/interchange/wiki/Control-channel:-Intercange-to-Interchange)
