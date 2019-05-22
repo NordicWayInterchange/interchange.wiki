@@ -2,8 +2,17 @@
 The purpose of the control channel is to enable nodes to exchange information and establish routing of messages. 
 
 The control channel is used for mainly three purposes: 
+1) Capability exchange
+2) Subscription Request
+3) Polling for subscription status 
+
+When a new neighbour is discovered in the network, the neighbour-discoverer component of the node initiates communication with the neighbour-server component of the newly discovered neighbour, and performs these steps. Each step must be completed before the next one can begin. 
+
+<img src="https://github.com/NordicWayInterchange/interchange/blob/federation-protocol/diagrams/neighbour_communication.png" width="650" height="1000" />
+
+
 ### 1) Capability exchange
-When a node joins the network it discovers its neighbours by posting its local capabilities to the neighbours. The receiving neighbour responds with their local capabilities. This is called the capability exchange.
+Happens when a node discovers a new neighbour through a DNS lookup. An interchange discovers its neighbours by posting its local capabilities to the neighbours to let them know which types of data it is capable of delivering. The receiving neighbour responds with their local capabilities. This is called the capability exchange.
 
 ![Capability Exchange](https://github.com/NordicWayInterchange/interchange/blob/federation-protocol/diagrams/capability_exchange.png)
 
