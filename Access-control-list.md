@@ -120,3 +120,7 @@ From ACL file:
 ```
 ACL ALLOW alice CONSUME QUEUE name="alice-private-queue"
 ```
+
+### Sources: 
+* [Qpid Broker-J ACL](http://qpid.2158936.n2.nabble.com/Java-Broker-Temporary-queues-ACLs-for-multiple-users-td7674630.html)
+* [Qpid Broker-J ACL: PUBLISH only allowed to exchange](http://qpid.apache.org/releases/qpid-java-6.0.6/java-broker/book/Java-Broker-Security-ACLs.html)
