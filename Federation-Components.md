@@ -1,6 +1,6 @@
 ## Components
 
-![Federated Interchange Architecture](https://github.com/NordicWayInterchange/interchange/blob/federation-protocol/diagrams/interchange_architecture.jpg)
+![Federated Interchange Architecture](https://raw.githubusercontent.com/NordicWayInterchange/interchange/federation-master/diagrams/interchange_architecture.jpg)
 
 ### Interchange App
 
