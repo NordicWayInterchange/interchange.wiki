@@ -26,7 +26,7 @@ curl -v -u interchange:12345678 --request POST --data '{"destination":"test_queu
 ```
 
 
-## ACL 
+## Automatically updating groups and ACL 
 
 ### 1. Create a new group member in an existing group
 POST to `http://localhost:32872/api/latest/groupmember/default/messaging-users`
@@ -37,24 +37,162 @@ Body
 }
 ```
 
-### 2. Adding a user to the ACL
-GET the ACL - add the new rules
-What you post replaces the old ACL
+### 2. Adding a user to the ACL with specific rights
 
-`http://localhost:32874/api/latest/virtualhostaccesscontrolprovider/default/local.itsinterchange.eu/default`
+GET from or POST to `http://localhost:32874/api/latest/virtualhostaccesscontrolprovider/default/local.itsinterchange.eu/default`
 
-Allows user `my_new_user` access to the queue `king_harald`:
+GET the existing ACL from qpid
+
 ```json
 {
-	"rules": [{
-		"objectType": "QUEUE",
-		"identity": "my_new_user",
-		"operation": "ACCESS",
-		"outcome": "ALLOW_LOG",
-		"attributes": {
-			"NAME": "king_harald"
-		}
-	}]
+    "id": "0854e8ae-2c43-4143-8313-00790a11bfcd",
+    "name": "default",
+    "type": "RuleBased",
+    "desiredState": "ACTIVE",
+    "state": "ACTIVE",
+    "durable": true,
+    "lifetimePolicy": "PERMANENT",
+    "defaultResult": "DENIED",
+    "lastOpenedTime": 1561015857556,
+    "priority": 10,
+    "rules": [
+        {
+            "objectType": "ALL",
+            "identity": "administrators",
+            "operation": "ALL",
+            "outcome": "ALLOW_LOG",
+            "attributes": {}
+        },
+        {
+            "objectType": "ALL",
+            "identity": "interchange",
+            "operation": "ALL",
+            "outcome": "ALLOW_LOG",
+            "attributes": {}
+        },
+        {
+            "objectType": "EXCHANGE",
+            "identity": "messaging-users",
+            "operation": "PUBLISH",
+            "outcome": "ALLOW_LOG",
+            "attributes": {
+                "ROUTING_KEY": "onramp",
+                "NAME": ""
+            }
+        },
+        {
+            "objectType": "EXCHANGE",
+            "identity": "messaging-users",
+            "operation": "PUBLISH",
+            "outcome": "ALLOW_LOG",
+            "attributes": {
+                "NAME": "fedEx"
+            }
+        },
+        {
+            "objectType": "VIRTUALHOST",
+            "identity": "messaging-users",
+            "operation": "ACCESS",
+            "outcome": "ALLOW_LOG",
+            "attributes": {
+                "NAME": "local.itsinterchange.eu"
+            }
+        },
+        {
+            "objectType": "QUEUE",
+            "identity": "king_harald",
+            "operation": "CONSUME",
+            "outcome": "ALLOW_LOG",
+            "attributes": {
+                "NAME": "king_harald"
+            }
+        },
+        {
+            "objectType": "ALL",
+            "identity": "ALL",
+            "operation": "ALL",
+            "outcome": "DENY_LOG",
+            "attributes": {}
+        }
+    ],
+    "createdTime": 1561015856758
+}
+```
+
+Edit the ACL to include your new rule, and post it to qpid. What you post replaces the old ACL.
+
+
+Allows user `my_new_user` access to the queue `king_harald` by adding it to the list of rules:
+```json
+"rules": [
+        {
+            "objectType": "ALL",
+            "identity": "administrators",
+            "operation": "ALL",
+            "outcome": "ALLOW_LOG",
+            "attributes": {}
+        },
+        {
+            "objectType": "ALL",
+            "identity": "interchange",
+            "operation": "ALL",
+            "outcome": "ALLOW_LOG",
+            "attributes": {}
+        },
+        {
+            "objectType": "EXCHANGE",
+            "identity": "messaging-users",
+            "operation": "PUBLISH",
+            "outcome": "ALLOW_LOG",
+            "attributes": {
+                "ROUTING_KEY": "onramp",
+                "NAME": ""
+            }
+        },
+        {
+            "objectType": "EXCHANGE",
+            "identity": "messaging-users",
+            "operation": "PUBLISH",
+            "outcome": "ALLOW_LOG",
+            "attributes": {
+                "NAME": "fedEx"
+            }
+        },
+        {
+            "objectType": "VIRTUALHOST",
+            "identity": "messaging-users",
+            "operation": "ACCESS",
+            "outcome": "ALLOW_LOG",
+            "attributes": {
+                "NAME": "local.itsinterchange.eu"
+            }
+        },
+        {
+            "objectType": "QUEUE",
+            "identity": "king_harald",
+            "operation": "CONSUME",
+            "outcome": "ALLOW_LOG",
+            "attributes": {
+                "NAME": "king_harald"
+            }
+        },
+        {
+            "objectType": "ALL",
+            "identity": "ALL",
+            "operation": "ALL",
+            "outcome": "DENY_LOG",
+            "attributes": {}
+        },
+        {
+            "objectType": "QUEUE",
+            "identity": "my_new_user",
+            "operation": "CONSUME",
+            "outcome": "ALLOW_LOG",
+            "attributes": {
+                "NAME": "king_gustaf"
+            }
+        }
+    ]
 }
 ```
 
