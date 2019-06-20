@@ -28,7 +28,7 @@ curl -v -u interchange:12345678 --request POST --data '{"destination":"test_queu
 
 ## Automatically updating groups and ACL 
 
-### 1. Create a new group member in an existing group
+### 1. Create a new group member in the existing group `messaging-users`
 POST to `http://localhost:32872/api/latest/groupmember/default/messaging-users`
 Body
 ```json
@@ -39,9 +39,9 @@ Body
 
 ### 2. Adding a user to the ACL with specific rights
 
-GET from or POST to `http://localhost:32874/api/latest/virtualhostaccesscontrolprovider/default/local.itsinterchange.eu/default`
-
 GET the existing ACL from qpid
+
+GET from `http://localhost:32874/api/latest/virtualhostaccesscontrolprovider/default/local.itsinterchange.eu/default`
 
 ```json
 {
@@ -120,9 +120,9 @@ GET the existing ACL from qpid
 ```
 
 Edit the ACL to include your new rule, and post it to qpid. What you post replaces the old ACL.
-
-
 Allows user `my_new_user` access to the queue `king_harald` by adding it to the list of rules:
+
+POST to `http://localhost:32874/api/latest/virtualhostaccesscontrolprovider/default/local.itsinterchange.eu/default`
 ```json
 "rules": [
         {
