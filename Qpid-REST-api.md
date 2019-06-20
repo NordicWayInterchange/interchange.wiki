@@ -24,3 +24,38 @@ curl -v -u interchange:12345678 --request POST --data '{"destination":"test_queu
 ```
 curl -v -u interchange:12345678 --request POST --data '{"destination":"test_queue", "bindingKey":"where1", "arguments":{"x-filter-jms-selector":"where1='SE'"}, "replaceExistingArguments":true}' http://localhost:8080/api/latest/exchange/default/qpid.test.io/nwEx/bind
 ```
+
+
+## ACL 
+
+### 1. Create a new group member in an existing group
+POST to `http://localhost:32872/api/latest/groupmember/default/messaging-users`
+Body
+```json
+{	
+	"name":"my_new_user"
+}
+```
+
+### 2. Adding a user to the ACL
+GET the ACL - add the new rules
+What you post replaces the old ACL
+
+`http://localhost:32874/api/latest/virtualhostaccesscontrolprovider/default/local.itsinterchange.eu/default`
+
+```json
+{
+	{
+	"rules": [{
+		"objectType": "QUEUE",
+		"identity": "my_new_user",
+		"operation": "ACCESS",
+		"outcome": "ALLOW_LOG",
+		"attributes": {
+			"NAME": "king_harald"
+		}
+	}]
+}
+}
+```
+
