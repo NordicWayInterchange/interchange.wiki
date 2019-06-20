@@ -43,9 +43,9 @@ What you post replaces the old ACL
 
 `http://localhost:32874/api/latest/virtualhostaccesscontrolprovider/default/local.itsinterchange.eu/default`
 
+Allows user `my_new_user` access to the queue `king_harald`:
 ```json
 {
-	{
 	"rules": [{
 		"objectType": "QUEUE",
 		"identity": "my_new_user",
@@ -55,7 +55,6 @@ What you post replaces the old ACL
 			"NAME": "king_harald"
 		}
 	}]
-}
 }
 ```
 
