@@ -27,7 +27,13 @@ $ kubectl create ns example_namespace
 ```bash
 $ kubectl -n dev create secret generic --from-file=path/to/server/certificate/and/key/ qpid
 ```
-5. If this is not the first release and you are trying to connect to qpid using keys downloaded from the storage in Google Cloud, you will have to generate a secret with these files in the same mannes as above. Make sure that the names of the downloaded files match exactly the file names provided to qpid in `interchange/helm/interchange/values.yaml`, that is `server.key` and `server.crt`. The qpid `entrypoint.sh` relies upon these files to initiate the qpid server, and if the key and crt names in the secret does  not match those expected by the qpid server, the release with crash. 
+5. In the values file we need to specify the names of the server certificate and key. The default key and certificate names can be found in `interchange/helm/interchange/values.yaml`, and to override the default `server.key` and `server.crt` values, set the variables `private_key_file` and `certificate_key_file` in the custom values-file:
+```yaml
+# Overrides the default server.key and server.crt values
+private_key_file: local.itsinterchange.eu.key 
+certificate_file: local.itsinterchange.eu.crt
+```
+If this is not the first release and you are trying to connect to a running Qpid pod using keys downloaded from the storage in Google Cloud, you will have to generate a secret with these files in the same manner as in step 4. Again, the names of the files must match exactly the file names provided to Qpid in the values file.  The Qpid `entrypoint.sh` relies upon these files to initiate the Qpid server, and if the key and crt names in the secret does not match those expected by the Qpid server, the release with crash. 
 
 6. To list the releases deployed to a cluster, use: 
 ```bash
