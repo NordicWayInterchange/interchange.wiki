@@ -70,5 +70,8 @@ $ helm upgrade --install --namespace dev ixn-dev ../interchange/helm/interchange
 $ kubectl -n dev get services
 ```
 
-
+8. To see what the Helm charts would look like with the values inserted, use:
+```bash
+$ helm template ../path/to/helm/charts/root/folder --values overriding-values-file.yml --debug
+```
 
