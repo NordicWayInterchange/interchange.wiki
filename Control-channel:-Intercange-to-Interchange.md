@@ -19,7 +19,7 @@ Happens when a node discovers a new neighbour through a DNS lookup. An interchan
 ### 2) Subscription Request
 After a successful capability exchange, a node can calculate its subscription to another node by finding the intersection of the local service provider subscriptions and the neighbouring node's capabilities. This intersection is the subscription request that the node posts to its neighbour. The neighbour responds with the same subscription request, but each subscription has a path and a status in addition to the selector. 
 
-![Subscription Request](https://github.com/NordicWayInterchange/interchange/blob/federation-protocol/diagrams/subscription_request.png)
+![Subscription Request](https://github.com/NordicWayInterchange/interchange/blob/federation-master/diagrams/subscription_request.png)
 
 ### 3) Subscription Polling
 After a successfully established subscription request, the node can follow up on the status of each subscription it has to a neighbour by polling the subscription status using the path returned by the neighbour. A subscription can be polled a maximum of 7 times before the node gives up and considers the subscription rejected.
