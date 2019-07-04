@@ -6,4 +6,4 @@ The `nwEx` has multiple queues connected to it. They are queues for local Servic
 
 Validated messages that arrive on `nwEx` are then routed based on the message header to all queues where the binding pattern(selector) matches the header. 
 
-![The Federated Qpid Architecture](https://github.com/NordicWayInterchange/interchange/blob/federation-master/diagrams/Exchange%20of%20federated%20messages.png)
+![The Federated Qpid Architecture](https://github.com/NordicWayInterchange/interchange/blob/federation-master/diagrams/federated_node.png)
