@@ -30,5 +30,5 @@
 
 7. Advanced Interface: Federation
    * [Federation Components](https://github.com/NordicWayInterchange/interchange/wiki/Federation-Components)
-   * [The Federated Node](https://github.com/NordicWayInterchange/interchange/wiki/The-Federated-Qpid-Message-Broker)
+   * [The Federated Interchange Node](https://github.com/NordicWayInterchange/interchange/wiki/The-Federated-Interchange-Node)
    * [Control Channel Protocol: Interchange to Interchange](https://github.com/NordicWayInterchange/interchange/wiki/Control-channel:-Intercange-to-Interchange)
