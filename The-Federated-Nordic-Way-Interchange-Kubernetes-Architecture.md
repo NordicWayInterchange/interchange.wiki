@@ -1,0 +1,1 @@
+![Nordic Way Kubernetes architecture](https://github.com/NordicWayInterchange/interchange/blob/federation-master/diagrams/Nordic%20Way%20kubernetes%20cluster%20architecture%20(1).png)
