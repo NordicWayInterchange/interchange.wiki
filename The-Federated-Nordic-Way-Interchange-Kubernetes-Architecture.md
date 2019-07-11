@@ -13,17 +13,12 @@ A deployment is created to a namespace federation using the following command
 
 
 ```bash
-$ helm upgrade --install --namespace federation federated ../interchange/helm/interchange -f values-federated-interchange-test.yml
-```
-
-`--namespace federation`	which namespace to deploy to
-
-`federated` the name of the release
-
-`../interchange/helm/interchange`	the path to the helm charts
-
-`-f values-federated-interchange-test.yml`	the path to the values-file to use together with the chart. 
-
+$ helm upgrade --install 
+--namespace federation                     # which namespace to release to
+federated                                  # the name of the release
+../interchange/helm/interchange            # the path to the helm charts
+-f values-federated-interchange-test.yml   # the path to the values-file to use together with the chart.
+```	 
 
 ### The Kubernetes architecture 
 The deployment using Helm creates the following deployments, services and pods: 
