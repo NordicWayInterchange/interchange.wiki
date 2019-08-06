@@ -4,7 +4,7 @@ Because of difficulties generating the server keys before running the systemtest
 
 In order to generate the keys necessary to run the system test: 
 
-`docker-compose -f systemtest-keys.yml`
+`docker-compose -f systemtest-keys.yml up --build`
 
 Use the maven profile "ST" to run the system test: 
 
