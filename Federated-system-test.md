@@ -4,6 +4,4 @@ The docker compose file is /systemtest.yml.
 Because of difficulties generating the server keys before running the systemtest, the key generation is moved to a different docker compose file: /systemtest-keys.yml.
 
 In order to generate the keys necessary to run the system test: 
-'''
-docker-compose -f systemtest-keys.yml
-'''
+`docker-compose -f systemtest-keys.yml`
