@@ -33,6 +33,6 @@
    * [Federation Components](https://github.com/NordicWayInterchange/interchange/wiki/Federation-Components)
    * [The Federated Interchange Node](https://github.com/NordicWayInterchange/interchange/wiki/The-Federated-Interchange-Node)
    * [Control Channel Protocol: Interchange to Interchange](https://github.com/NordicWayInterchange/interchange/wiki/Control-channel:-Intercange-to-Interchange)
-   * (https://github.com/NordicWayInterchange/interchange/wiki/Federated-system-test:-System test)
+   * (https://github.com/NordicWayInterchange/interchange/wiki/Federated-system-test:-System-test)
 
 
