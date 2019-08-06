@@ -6,8 +6,8 @@ In order to generate the keys necessary to run the system test:
 
 `docker-compose -f systemtest-keys.yml up --build`
 
-Use the maven profile "ST" to run the system test: 
+Use the docker compose file to run the system test: 
 
-`mvn clean install -PST`
+`docker-compose -f systemtest.yml up --build`
 
 The docker compose file used for the system test is /systemtest.yml. 
