@@ -1,3 +1,35 @@
+### Introduction
+
+In order to deploy the Interchange Node to the cloud, making it available for testing and use, we used Helm and Kubernetes with Google Cloud.
+
+As of August 2019, we have two nodes running in the cloud. One node runs the basic interface and was an important milestone on the way to developing the federated interchange. The second node runs the advanced interface, and is ready for testing in a federated interchange network. There is still some work left to do on this node, especially when it comes to dynamically updating the network as capabilities and subscriptions change, but the basic functionality is already present. 
+
+Both nodes have their components running in containers, managed by Kubernetes. We have used Helm to manage the Kubernetes deployment. A description of this will follow here.
+
+
+### The Helm charts
+
+In order to create each interchange component as a running Kubernetes resource, we used Helm. 
+The Kubernetes resources are found [here](https://github.com/NordicWayInterchange/interchange/tree/federation-master/helm/interchange/templates) and describes how the containers should run, defines the environment variables etc. Using helm, we extracted these values into a separate file, let's call it `deployment-values.yml`, and replaced the values in the Kubernetes resource definitions with variables. When the deployment is created, Helm uses the `deployment-values.yml` to fill the variables in the Kubernetes resource definitions, and the deployment is created. Some of the variables also have default values defined that are used if they are not defined in `deployment-values.yml`.
+
+
+
+### Deploying using Helm
+```bash
+helm upgrade --install <release name> --values <values file> <chart directory>
+```
+
+
+
+
+
+
+
+
+
+
+
+
 ## Existing environments
 
 |ixn-dev|ixn-test|ixn-prod| 
@@ -74,4 +106,9 @@ $ kubectl -n dev get services
 ```bash
 $ helm template ../path/to/helm/charts/root/folder --values overriding-values-file.yml --debug
 ```
+
+
+Sources:
+[Helm - The Chart Template Developer's Guide](https://helm.sh/docs/chart_template_guide/)
+
 
