@@ -9,6 +9,7 @@
    * [Server Names (the v-host issue)](https://github.com/NordicWayInterchange/interchange/wiki/Server-names)
    * [User Management](https://github.com/NordicWayInterchange/interchange/wiki/User%20Management)
    * [Qpid REST api](https://github.com/NordicWayInterchange/interchange/wiki/Qpid-REST-api)
+   * [Persistent Queues in Kubernetes](https://github.com/NordicWayInterchange/interchange/wiki/Persistent-queues-in-Kubernetes)
 
 2. Interchange App
    * [Known Message Headers](https://github.com/NordicWayInterchange/interchange/wiki/Known-headers)
@@ -21,8 +22,8 @@
 
 4. Deployment in the cloud
    * [Deploying to an environment](https://github.com/NordicWayInterchange/interchange/wiki/Deploying-to-an-environment-(dev-test-prod))
-   * [Persistent Queues in Kubernetes](https://github.com/NordicWayInterchange/interchange/wiki/Persistent-queues-in-Kubernetes)
-   * [The Federated Interchange Kubernetes Architecture](https://github.com/NordicWayInterchange/interchange/wiki/The-Federated-Nordic-Way-Interchange-Kubernetes-Architecture)
+   
+   
 
 5. [Non-Functional Requirements](https://github.com/NordicWayInterchange/interchange/wiki/Non-functional-requirements)
    * [Performance testing](https://github.com/NordicWayInterchange/interchange/wiki/Performance-testing)
@@ -34,5 +35,6 @@
    * [The Federated Interchange Node](https://github.com/NordicWayInterchange/interchange/wiki/The-Federated-Interchange-Node)
    * [Control Channel Protocol: Interchange to Interchange](https://github.com/NordicWayInterchange/interchange/wiki/Control-channel:-Intercange-to-Interchange)
    * [System test](https://github.com/NordicWayInterchange/interchange/wiki/Federated-system-test)
+   * [The Federated Interchange Kubernetes Architecture](https://github.com/NordicWayInterchange/interchange/wiki/The-Federated-Nordic-Way-Interchange-Kubernetes-Architecture)
 
 
