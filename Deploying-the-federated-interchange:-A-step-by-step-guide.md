@@ -8,6 +8,11 @@ The Helm templates use variables to pass values such as names, release numbers a
 
 
 
+### Deploying using Helm
+```bash
+helm upgrade --install <release name> --values <values file> <chart directory>
+```
+
 
 
 
