@@ -7,7 +7,7 @@ As of August 2019, we have two nodes running in the cloud. One node runs the bas
 Both nodes have their components running in containers, managed by Kubernetes. We have used Helm to manage the Kubernetes deployment. A description of this will follow here.
 
 
-### The Helm charts
+### The Kubernetes resource definitions and Helm charts
 
 In order to create each interchange component as a running Kubernetes resource, we used Helm. 
 The Kubernetes resources are found [here](https://github.com/NordicWayInterchange/interchange/tree/federation-master/helm/interchange/templates) and describes how the containers should run, defines the environment variables etc. Using helm, we extracted these values into a separate file, let's call it `deployment-values.yml`, and replaced the values in the Kubernetes resource definitions with variables. When the deployment is created, Helm uses the `deployment-values.yml` to fill the variables in the Kubernetes resource definitions, and the deployment is created. Some of the variables also have default values defined that are used if they are not defined in `deployment-values.yml`.
