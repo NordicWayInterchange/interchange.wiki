@@ -21,7 +21,7 @@
    * [Logging Service](https://github.com/NordicWayInterchange/interchange/wiki/Logging-Service)
 
 4. Deployment in the cloud
-   * [Deploying to an environment](https://github.com/NordicWayInterchange/interchange/wiki/Deploying-to-an-environment-(dev-test-prod))
+   * [Deploying the Interchange Node: a step by step guide](https://github.com/NordicWayInterchange/interchange/wiki/Deploying-the-Interchange-Node:-a-step-by-step-guide)
    
    
 
