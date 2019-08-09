@@ -301,7 +301,7 @@ helm upgrade \                          # perform an upgrade
     --install \                         # install if not already installed
     --namespace <namespace> \           # which k8s namespace the release deploys to
     <release name> \                    # name of the release
-    /interchange/helm/interchange \   # the Helm chart directory
+    /interchange/helm/interchange \     # the Helm chart directory
     --values <values file>              # path to the value overrides file
 ```
 
