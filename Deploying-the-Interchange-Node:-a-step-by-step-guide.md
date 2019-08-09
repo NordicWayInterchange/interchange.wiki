@@ -6,16 +6,15 @@ As of August 2019, we have two nodes running in the cloud. One node runs the bas
 
 Both nodes have their components running in containers, managed by Kubernetes. We have used Helm to manage the Kubernetes deployment.
 
-### Helm Chart Templates
+### Helm Charts and Templates
 Helm uses Charts to pack all the Kubernetes components for an application to deploy, run and scale. This is also where the configuration of the application can be updated and maintained. 
 
-The Kubernetes deployments and services that make up the application are created by Helm using the Chart Templates and a values-file. In the file `values.yml` located under `/helm/interchange` we have defined some default values. 
+The Kubernetes components that make up the application are created by Helm using templates and a values-file. In the file `values.yml` located under `/helm/interchange` we have defined some default values. 
+These values are inserted into the templates by Helm when we create a deployment.  To override these default values, we supply an external values-file when we create the deployment with Helm. An example of this will follow.
 
-The values contained in the `values.yml` are inserted in the templates by Helm when we create a deployment.  To override these, we supply an external values-file when we create the deployment with Helm. An example of this will follow.
-
-The following charts configure the basic Interchange node:
+The following templates configure the basic Interchange node:
 ```bash
-.
+helm/interchange
 ├── Chart.yaml
 ├── templates
 │   ├── ixnapp-deployment.yml
@@ -28,10 +27,9 @@ The following charts configure the basic Interchange node:
 └── values.yaml
 ```
 
-The following charts configure the federated Interchange node: 
-
+The following templates configure the federated Interchange node: 
 ```bash
-.
+helm/interchange
 ├── Chart.yaml
 ├── templates
 │   ├── database-deployment.yml
@@ -54,43 +52,133 @@ The following charts configure the federated Interchange node:
 └── values.yaml
 ```
 
-The files located under `/templates` are as parameterized as possible. Helm injects the values from the `deployment-values.yml` into the variables. 
+The Helm templates are as parameterized as possible. The variable name refers to the YAML structure in the values-file. 
 
 For example, the variable `{{ .Values.self.control_channel_port }}` would be filled with the value located at
 ```yaml
 self:
   control_channel_port: 443
 ```
-in the `deployment-values.yml` file. If a value for a given template variable is not supplied by the `deployment-values.yml`, Helm uses the file with default values to try to resolve the variables. It is the file `values.yml` located at `/helm/interchange/.
+in this case the number `443`. 
 
-### Deploying the Basic Interface Interchange
+### The Basic Values file
+This is an example of the values file used for the basic Interchange Node.
 
-TODO
+`basic-values.yaml`:
+```yaml
+external_name: interchange.nordic-way.io
+qpid:
+  image:
+    tag: 875bef0
+  expose_amqps: true
+  tls_secret_name: qpid
+  users:
+  - name: king_harald
+    binding: "where1='NO'"
+  - name: king_gustaf
+    binding: "where1='SE'"
+  additional_queues:
+  - name: no_conditions
+    binding: "where1='NO' AND what='Conditions'"
+    user: king_harald
+  - name: se_conditions
+    binding: "where1='SE' AND what='Conditions'"
+    user: king_gustaf
+postgis:
+  image:
+    tag: c424ff6
+interchange:
+  image:
+    tag: c424ff6
+```
+
+### The Advanced Values file
+This is an example of the values file use for the federated Interchagne Node.
+
+`federated-values.yaml`:
+```yaml
+external_name: local.itsinterchange.eu
+self:
+  domain_name: itsinterchange.eu
+  tls_secret_name: qpid
+  control_channel_port: 443
+  key_store: local.itsinterchange.eu.p12
+  key_store_password: secret
+  trust_store: truststore.jks
+  trust_store_password: secret
+  key_password: secret
+  secret_mount_path: /jks/keys/
+qpid:
+  image:
+    repository: nordic_way_container_registry/qpid    # We are working on a public registry for the NW images.
+    tag: fed_latest
+  expose_amqps: true
+  tls_secret_name: qpid
+  server_private_key_file: local.itsinterchange.eu.key
+  server_certificate_file: local.itsinterchange.eu.crt
+  ca_certificate_file: ca.itsinterchange.eu.crt
+  interchange_password: secret
+  admin_password: secret
+  users:
+  - name: king_harald
+    binding: "where='NO'"
+    uuid: E0A2484E-24A7-451D-9834-DD7B7D7014CA
+  - name: king_gustaf
+    binding: "where='SE'"
+    uuid: A708D173-BD73-4FEC-BD50-275A7E3AC796
+  additional_queues:
+  - name: no_conditions
+    binding: "where='NO' AND what='Conditions'"
+    user: king_harald
+    uuid: B4A4DBEB-C303-41D3-8AE2-BA3DE3771D38
+  - name: se_conditions
+    binding: "where='SE' AND what='Conditions'"
+    user: king_gustaf
+    uuid: E03707C4-78CD-40BC-94CC-F8576ECCC671
+postgis:
+  image:
+    repository: nordic_way_container_registry/postgis
+    tag: c424ff6
+interchange:
+  image:
+    repository: nordic_way_container_registry/interchangenode
+    tag: fed_latest
+neighbour_discoverer:
+  image:
+    repository: nordic_way_container_registry/neighbour-discoverer
+    tag: 96d1c32
+database:
+  image:
+    repository: postgres
+    tag: 9.6
+  postgres_user: federation
+  postgres_password: federation
+  postgres_db: federation
+message_forwarder:
+  image:
+    repository: nordic_way_container_registry/message-forwarder
+    tag: 96d1c32
+  key_store_type: PKCS12
+  trust_store_type: JKS
+neighbour_server:
+  image:
+    repository: nordic_way_container_registry/neighbour-server
+    tag: 96d1c32
+routing_configurer:
+  image:
+    repository: nordic_way_container_registry/routing-configurer
+    tag: 96d1c32
+```
+
+## Deploying the Interchange Node 
 
 
-## Deploying the Advanced Interface Interchange
 
-
-### Deploying using Helm
 ```bash
 helm upgrade --install <release name> --values <values file> <chart directory>
 ```
 
 
-
-
-
-
-
-
-
-
-
-
-## Existing environments
-
-|ixn-dev|ixn-test|ixn-prod| 
-|-------|--------|--------|
 
 To perform upgrades/installs of the Nordic Way Interchange Helm chart, you
 must have both the bitbucket k8s repo and the GitHub interchange repo on your local machine, and
