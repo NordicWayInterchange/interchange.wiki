@@ -28,7 +28,7 @@
    4. [Non-Functional Requirements](https://github.com/NordicWayInterchange/interchange/wiki/Non-functional-requirements)
       * [Performance testing the Basic Interchange](https://github.com/NordicWayInterchange/interchange/wiki/Performance-testing)
 
-* Advanced Interface: Federation
+* The Federated Interchange
    * [Federation Components](https://github.com/NordicWayInterchange/interchange/wiki/Federation-Components)
    * [The Federated Interchange Node](https://github.com/NordicWayInterchange/interchange/wiki/The-Federated-Interchange-Node)
    * [The Federated Interchange Kubernetes Architecture](https://github.com/NordicWayInterchange/interchange/wiki/The-Federated-Nordic-Way-Interchange-Kubernetes-Architecture)
