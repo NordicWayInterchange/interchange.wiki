@@ -6,7 +6,7 @@ As of August 2019, we have two nodes running in the cloud. One node runs the bas
 
 Both nodes have their components running in containers, managed by Kubernetes. We have used Helm to manage the Kubernetes deployment.
 
-❗️ _In order for a federated interchange node to perform a subscription request with another node in the interchange network, it needs to have some Service Providers with subscriptions defined in the database. We are currently (August 2019) working on a REST api for the Service Providers where they can add or remove subscriptions and capabilities, that will automatically update the database and trigger capability posts and new subscription requests. Until this is finished, the Service Providers in the database must be added manually. For the system test we did using docker containers, we containerized the module `test-data-helpers` to fill the databases before the node started. See the docker compose file `systemtest.yml` for an example of this._
+:heavy_exclamation_mark: _In order for a federated interchange node to perform a subscription request with another node in the interchange network, it needs to have some Service Providers with subscriptions defined in the database. We are currently (August 2019) working on a REST api for the Service Providers where they can add or remove subscriptions and capabilities, that will automatically update the database and trigger capability posts and new subscription requests. Until this is finished, the Service Providers in the database must be added manually. For the system test we did using docker containers, we containerized the module `test-data-helpers` to fill the databases before the node started. See the docker compose file `systemtest.yml` for an example of this._
 
 
 
@@ -174,7 +174,16 @@ routing_configurer:
     tag: 96d1c32
 ```
 
-## Deploying the Interchange Node 
+# Deploying the Interchange Node 
+
+The deployment of the basic and federated Interchange Node follow the same procedure, the only difference being which Helm templates and which values file is uses. 
+
+:small_blue_diamond: To deploy the basic interchange, use the Helm charts on the branch `master` under `helm/interchange/` with the [basic values file](###the-basic-values-file) as described above.
+
+:small_blue_diamond: To deploy the federated interchange, use the Helm charts on the branch `federation-master` under `helm/interchange` with the [advanced values file](###the-advanced-values-file) as described above.
+
+
+### Procedure 
 
 1. If this is the first release, the first step is to generate the keys and certificates the Node will use. Use the file `key-gen-compose.yml` to create some certificates and keys for testing. 
 ```bash
@@ -199,13 +208,13 @@ helm upgrade \                          # perform an upgrade
     --install \                         # install if not already installed
     --namespace <namespace> \           # which k8s namespace the release deploys to
     <release name> \                    # name of the release
-    ../interchange/helm/interchange \   # the Helm chart directory
+    /interchange/helm/interchange \   # the Helm chart directory
     --values <values file>              # path to the value overrides file
 ```
 
 for example, to install a Node in the namespace `dev` with release name `ixn-dev` and values `values-ixn-dev.yml`: 
 ```bash
-$ helm upgrade --install --namespace dev ixn-dev ../interchange/helm/interchange --values values-ixn-dev.yml
+$ helm upgrade --install --namespace dev ixn-dev /interchange/helm/interchange --values values-ixn-dev.yml
 ```
 
 5. To list the releases deployed to a cluster, use: 
