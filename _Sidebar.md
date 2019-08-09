@@ -29,7 +29,6 @@
       * [Performance testing the Basic Interchange](https://github.com/NordicWayInterchange/interchange/wiki/Performance-testing)
 
 * The Federated Interchange
-   * [Federation Components](https://github.com/NordicWayInterchange/interchange/wiki/Federation-Components)
    * [The Federated Interchange Node](https://github.com/NordicWayInterchange/interchange/wiki/The-Federated-Interchange-Node)
    * [Federation protocol: Interchange to Interchange control channel](https://github.com/NordicWayInterchange/interchange/wiki/Control-channel:-Intercange-to-Interchange)
    * [Federated System Test](https://github.com/NordicWayInterchange/interchange/wiki/Federated-system-test)
