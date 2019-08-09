@@ -6,17 +6,12 @@ As of August 2019, we have two nodes running in the cloud. One node runs the bas
 
 Both nodes have their components running in containers, managed by Kubernetes. We have used Helm to manage the Kubernetes deployment.
 
+### Helm Chart Templates
+Helm uses Charts to pack all the Kubernetes components for an application to deploy, run and scale. This is also where the configuration of the application can be updated and maintained. 
 
+The Kubernetes deployments and services that make up the application are created by Helm using the Chart Templates and a values-file. In the file `values.yml` located under `/helm/interchange` we have defined some default values. 
 
-### The Kubernetes and Helm
-
-In order to create each interchange component as a running Kubernetes resource, we used Helm. 
-The Kubernetes resources are found [here](https://github.com/NordicWayInterchange/interchange/tree/federation-master/helm/interchange/templates) and describe how the containers should run. They also pass environment variables to the pods, and are where we configure the node. 
-
-By extracting the configuration variables to a separate file, let's call it `deployment-values.yml`,  we were able to configure the whole node in one place. Upon deploy, Helm inserts the values in the Kubernetes templates and creates the deployment. This means that we can configure all the interchange node components from one file, and deploy with one command.  
-
-
-### The Charts
+The values contained in the `values.yml` are inserted in the templates by Helm when we create a deployment.  To override these, we supply an external values-file when we create the deployment with Helm. An example of this will follow.
 
 The following charts configure the basic Interchange node:
 ```bash
@@ -172,5 +167,5 @@ $ helm template ../path/to/helm/charts/root/folder --values overriding-values-fi
 
 Sources:
 [Helm - The Chart Template Developer's Guide](https://helm.sh/docs/chart_template_guide/)
-
+[A 6 Minute Introduction To Helm](https://medium.com/prodopsio/a-6-minute-introduction-to-helm-ab5949bf425)
 
