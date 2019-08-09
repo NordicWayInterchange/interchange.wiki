@@ -178,9 +178,9 @@ routing_configurer:
 
 The deployment of the basic and federated Interchange Node follow the same procedure, the only difference being which Helm templates and which values file is uses. 
 
-:small_blue_diamond: To deploy the basic interchange, use the Helm charts on the branch `master` under `helm/interchange/` with the [basic values file](###the-basic-values-file) as described above.
+:small_blue_diamond: To deploy the basic interchange, use the Helm charts on the branch `master` under `helm/interchange/` with the [basic values file](#the-basic-values-file) as described above.
 
-:small_blue_diamond: To deploy the federated interchange, use the Helm charts on the branch `federation-master` under `helm/interchange` with the [advanced values file](###the-advanced-values-file) as described above.
+:small_blue_diamond: To deploy the federated interchange, use the Helm charts on the branch `federation-master` under `helm/interchange` with the [advanced values file](#the-advanced-values-file) as described above.
 
 
 ### Procedure 
