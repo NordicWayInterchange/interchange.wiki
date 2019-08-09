@@ -31,9 +31,8 @@
 * The Federated Interchange
    * [Federation Components](https://github.com/NordicWayInterchange/interchange/wiki/Federation-Components)
    * [The Federated Interchange Node](https://github.com/NordicWayInterchange/interchange/wiki/The-Federated-Interchange-Node)
-   * [The Federated Interchange Kubernetes Architecture](https://github.com/NordicWayInterchange/interchange/wiki/The-Federated-Nordic-Way-Interchange-Kubernetes-Architecture)
-   * [Control Channel Protocol: Interchange to Interchange](https://github.com/NordicWayInterchange/interchange/wiki/Control-channel:-Intercange-to-Interchange)
-   * [System test](https://github.com/NordicWayInterchange/interchange/wiki/Federated-system-test)
+   * [Federation protocol: Interchange to Interchange control channel](https://github.com/NordicWayInterchange/interchange/wiki/Control-channel:-Intercange-to-Interchange)
+   * [Federated System Test](https://github.com/NordicWayInterchange/interchange/wiki/Federated-system-test)
    * [Persistent Queues in Kubernetes](https://github.com/NordicWayInterchange/interchange/wiki/Persistent-queues-in-Kubernetes)
    
 
