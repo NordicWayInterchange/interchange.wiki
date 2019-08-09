@@ -66,6 +66,7 @@ self:
 ```
 in this case the number `443`. 
 
+# The Basic Interchange Node
 ### The Basic Values file
 This is an example of the values file used for the basic Interchange Node.
 
@@ -96,6 +97,39 @@ interchange:
   image:
     tag: c424ff6
 ```
+
+### Basic Kubernetes Architecture 
+Using the values to deploy the Interchange Node gives a node with the following Kubernetes architecture.
+```bash
+LAST DEPLOYED: Fri Jan 18 11:30:19 2019
+NAMESPACE: prod
+STATUS: DEPLOYED
+
+RESOURCES:
+==> v1/ConfigMap
+NAME           DATA  AGE
+ixn-prod-qpid  3     204d
+
+==> v1/Service
+NAME                  TYPE          CLUSTER-IP     EXTERNAL-IP     PORT(S)         AGE
+ixn-prod-postgis      ClusterIP     10.39.249.18   <none>          5432/TCP        204d
+ixn-prod-qpid-secure  LoadBalancer  10.39.242.45   xx.xxx.xxx.xxx  5671:30446/TCP  204d
+ixn-prod-qpid         ClusterIP     10.39.240.178  <none>          5672/TCP        204d
+
+==> v1/Deployment
+NAME                  DESIRED  CURRENT  UP-TO-DATE  AVAILABLE  AGE
+ixn-prod-interchange  1        1        1           1          204d
+ixn-prod-postgis      1        1        1           1          204d
+ixn-prod-qpid         1        1        1           1          204d
+
+==> v1/Pod(related)
+NAME                                   READY  STATUS   RESTARTS  AGE
+ixn-prod-interchange-5965554bd8-lhv7g  1/1    Running  0         204d
+ixn-prod-postgis-6585898569-mgnrk      1/1    Running  0         204d
+ixn-prod-qpid-86d55779cb-pfbdm         1/1    Running  0         203d
+```
+
+# The Federated Interchange Node
 
 ### The Advanced Values file
 This is an example of the values file use for the federated Interchagne Node.
@@ -174,6 +208,64 @@ routing_configurer:
     repository: nordic_way_container_registry/routing-configurer
     tag: 96d1c32
 ```
+
+### The Federated Kubernetes Architecture 
+The deployment with the advanced values file creates the following deployments, services and pods: 
+
+```bash
+$ helm status federated                                                                                                                 
+LAST DEPLOYED: Thu Jul 11 10:39:58 2019
+NAMESPACE: federation
+STATUS: DEPLOYED
+
+RESOURCES:
+==> v1/ConfigMap
+NAME               DATA  AGE
+federated-haproxy  1     68s
+federated-qpid     3     68s
+
+==> v1/Service
+NAME                        TYPE          CLUSTER-IP     EXTERNAL-IP    PORT(S)                                      AGE
+federated-database          ClusterIP     10.39.246.108  <none>         5432/TCP                                     68s
+federated-haproxy           LoadBalancer  10.39.250.84   xx.xxx.xx.xxx  5671:32115/TCP,8080:30642/TCP,443:30598/TCP  67s
+federated-postgis           ClusterIP     10.39.248.217  <none>         5432/TCP                                     67s
+federated-qpid-secure       ClusterIP     10.39.244.47   <none>         5671/TCP,8080/TCP                            67s
+federated-qpid              ClusterIP     10.39.245.90   <none>         5672/TCP                                     67s
+federated-neighbour-server  ClusterIP     10.39.253.252  <none>         443/TCP                                      67s
+
+==> v1/Deployment
+NAME                            DESIRED  CURRENT  UP-TO-DATE  AVAILABLE  AGE
+federated-database              1        1        1           1          67s
+federated-neighbour-discoverer  1        1        1           1          67s
+federated-haproxy               1        1        1           1          67s
+federated-interchange           1        1        1           1          67s
+federated-message-forwarder     1        1        1           1          67s
+federated-postgis               1        1        1           1          67s
+federated-qpid                  1        1        1           1          67s
+federated-routing-configurer    1        1        1           1          67s
+federated-neighbour-server      1        1        1           1          67s
+
+==> v1/Pod(related)
+NAME                                            READY  STATUS   RESTARTS  AGE
+federated-database-5f8c6c448-9j6pj              1/1    Running  0         67s
+federated-neighbour-discoverer-8789bff9b-9cvcz  1/1    Running  0         67s
+federated-haproxy-55977bbd99-zwcc2              1/1    Running  0         67s
+federated-interchange-86f88d65d-wmjnm           1/1    Running  0         67s
+federated-message-forwarder-657578655-h8kwk     1/1    Running  0         67s
+federated-postgis-746d8fffb9-6c7s5              1/1    Running  0         67s
+federated-qpid-6844846969-vp6zh                 1/1    Running  0         67s
+federated-routing-configurer-fd96b4cdf-zjkc5    1/1    Running  0         67s
+federated-neighbour-server-86dd7668b-p74pd      1/1    Running  0         66s
+```
+
+The Interchange Node exposes three ports to the public internet: 443, 5671 and 8080(to be removed). Data arriving on port 5671 and 8080 is for Qpid and data arriving on 443 is for the `neighbour server` component.
+
+A load balancing service(`federated-haproxy`) receives the incoming data on these ports. The service gives the incoming data to the pod running haproxy as a reverse proxy, which routes the data to the `federated-neighbour-server` and `federated-qpid-secure` services. The routing rules for the data is defined in the haproxy config file, haproxy.cfg, which is given to the `federated-haproxy` deployment through the  `federated-haproxy` configmap. In order to not terminate SSL at the load balancer, the SSL traffic is routed to the pods over TCP, whereas the traffic to port 8080 is routed over http. This port is temporarily exposed for easy testing, but will be removed.
+
+For now, there is only one replica of each pod. 
+
+
+![Nordic Way Kubernetes architecture](https://github.com/NordicWayInterchange/interchange/blob/federation-master/diagrams/Nordic%20Way%20kubernetes%20cluster%20architecture%20(1).png)
 
 # Deploying the Interchange Node 
 
