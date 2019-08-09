@@ -15,26 +15,27 @@
    * [Known Message Headers](https://github.com/NordicWayInterchange/interchange/wiki/Known-headers)
    * [Message Handling](https://github.com/NordicWayInterchange/interchange/wiki/Message-Handling)
    * [Interchange REST api](https://github.com/NordicWayInterchange/interchange/wiki/Interchange-REST-api)
+   * [Geohash](https://github.com/NordicWayInterchange/interchange/wiki/Geohash)
+
 3. Docker
    * [Docker Compose](https://github.com/NordicWayInterchange/interchange/wiki/Docker-Compose)
    * [Docker Containers](https://github.com/NordicWayInterchange/interchange/wiki/Docker-Containers)
    * [Logging Service](https://github.com/NordicWayInterchange/interchange/wiki/Logging-Service)
 
-4. Deployment in the cloud
-   * [Deploying the Interchange Node: a step by step guide](https://github.com/NordicWayInterchange/interchange/wiki/Deploying-the-Interchange-Node:-a-step-by-step-guide)
-   
-   
 
-5. [Non-Functional Requirements](https://github.com/NordicWayInterchange/interchange/wiki/Non-functional-requirements)
-   * [Performance testing](https://github.com/NordicWayInterchange/interchange/wiki/Performance-testing)
+4. [Non-Functional Requirements](https://github.com/NordicWayInterchange/interchange/wiki/Non-functional-requirements)
+   * [Performance testing the Basic Interchange](https://github.com/NordicWayInterchange/interchange/wiki/Performance-testing)
 
-6. [Geohash](https://github.com/NordicWayInterchange/interchange/wiki/Geohash)
-
-7. Advanced Interface: Federation
+5. Advanced Interface: Federation
    * [Federation Components](https://github.com/NordicWayInterchange/interchange/wiki/Federation-Components)
    * [The Federated Interchange Node](https://github.com/NordicWayInterchange/interchange/wiki/The-Federated-Interchange-Node)
+   * [The Federated Interchange Kubernetes Architecture](https://github.com/NordicWayInterchange/interchange/wiki/The-Federated-Nordic-Way-Interchange-Kubernetes-Architecture)
    * [Control Channel Protocol: Interchange to Interchange](https://github.com/NordicWayInterchange/interchange/wiki/Control-channel:-Intercange-to-Interchange)
    * [System test](https://github.com/NordicWayInterchange/interchange/wiki/Federated-system-test)
-   * [The Federated Interchange Kubernetes Architecture](https://github.com/NordicWayInterchange/interchange/wiki/The-Federated-Nordic-Way-Interchange-Kubernetes-Architecture)
+   
+
+6. Deployment in the cloud
+   * [Deploying the Interchange Node: a step by step guide](https://github.com/NordicWayInterchange/interchange/wiki/Deploying-the-Interchange-Node:-a-step-by-step-guide)
+   
 
 
