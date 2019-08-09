@@ -8,6 +8,7 @@ Both nodes have their components running in containers, managed by Kubernetes. W
 
 :heavy_exclamation_mark: _In order for a federated interchange node to perform a subscription request with another node in the interchange network, it needs to have some Service Providers with subscriptions defined in the database. We are currently (August 2019) working on a REST api for the Service Providers where they can add or remove subscriptions and capabilities, that will automatically update the database and trigger capability posts and new subscription requests. Until this is finished, the Service Providers in the database must be added manually. For the system test we did using docker containers, we containerized the module `test-data-helpers` to fill the databases before the node started. See the docker compose file `systemtest.yml` for an example of this._
 
+:heavy_exclamation_mark: We are also working on setting up a public container registry for already built versions of the Nordic Way component images. As a part of a CI pipeline, images that passes some sort of system test would be uploaded here. The Helm charts depend on built images from a container registry.
 
 
 ### Helm Charts and Templates
