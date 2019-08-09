@@ -6,6 +6,10 @@ As of August 2019, we have two nodes running in the cloud. One node runs the bas
 
 Both nodes have their components running in containers, managed by Kubernetes. We have used Helm to manage the Kubernetes deployment.
 
+❗️ _In order for a federated interchange node to perform a subscription request with another node in the interchange network, it needs to have some Service Providers with subscriptions defined in the database. We are currently (August 2019) working on a REST api for the Service Providers where they can add or remove subscriptions and capabilities, that will automatically update the database and trigger capability posts and new subscription requests. Until this is finished, the Service Providers in the database must be added manually. For the system test we did using docker containers, we containerized the module `test-data-helpers` to fill the databases before the node started. See the docker compose file `systemtest.yml` for an example of this._
+
+
+
 ### Helm Charts and Templates
 Helm uses Charts to pack all the Kubernetes components for an application to deploy, run and scale. This is also where the configuration of the application can be updated and maintained. 
 
