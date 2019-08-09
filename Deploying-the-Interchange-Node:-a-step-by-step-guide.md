@@ -4,14 +4,76 @@ In order to deploy the Interchange Node to the cloud, making it available for te
 
 As of August 2019, we have two nodes running in the cloud. One node runs the basic interface and was an important milestone on the way to developing the federated interchange. The second node runs the advanced interface, and is ready for testing in a federated interchange network. There is still some work left to do on this node, especially when it comes to dynamically updating the network as capabilities and subscriptions change, but the basic functionality is already present. 
 
-Both nodes have their components running in containers, managed by Kubernetes. We have used Helm to manage the Kubernetes deployment. A description of this will follow here.
+Both nodes have their components running in containers, managed by Kubernetes. We have used Helm to manage the Kubernetes deployment.
 
 
-### The Kubernetes resource definitions and Helm charts
+
+### The Kubernetes and Helm
 
 In order to create each interchange component as a running Kubernetes resource, we used Helm. 
-The Kubernetes resources are found [here](https://github.com/NordicWayInterchange/interchange/tree/federation-master/helm/interchange/templates) and describes how the containers should run, defines the environment variables etc. Using helm, we extracted these values into a separate file, let's call it `deployment-values.yml`, and replaced the values in the Kubernetes resource definitions with variables. When the deployment is created, Helm uses the `deployment-values.yml` to fill the variables in the Kubernetes resource definitions, and the deployment is created. Some of the variables also have default values defined that are used if they are not defined in `deployment-values.yml`.
+The Kubernetes resources are found [here](https://github.com/NordicWayInterchange/interchange/tree/federation-master/helm/interchange/templates) and describe how the containers should run. They also pass environment variables to the pods, and are where we configure the node. 
 
+By extracting the configuration variables to a separate file, let's call it `deployment-values.yml`,  we were able to configure the whole node in one place. Upon deploy, Helm inserts the values in the Kubernetes templates and creates the deployment. This means that we can configure all the interchange node components from one file, and deploy with one command.  
+
+
+### The Charts
+
+The following charts configure the basic Interchange node:
+```bash
+.
+├── Chart.yaml
+├── templates
+│   ├── ixnapp-deployment.yml
+│   ├── postgis-deployment.yml
+│   ├── postgis-svc.yml
+│   ├── qpid-config.yml
+│   ├── qpid-deployment.yml
+│   ├── qpid-pvc.yml
+│   └── qpid-svc.yml
+└── values.yaml
+```
+
+The following charts configure the federated Interchange node: 
+
+```bash
+.
+├── Chart.yaml
+├── templates
+│   ├── database-deployment.yml
+│   ├── database-svc.yml
+│   ├── discoverer-deployment.yml
+│   ├── haproxy-config.yml
+│   ├── haproxy-deployment.yml
+│   ├── haproxy-service.yml
+│   ├── ixnapp-deployment.yml
+│   ├── message-forwarder-deployment.yml
+│   ├── postgis-deployment.yml
+│   ├── postgis-svc.yml
+│   ├── qpid-config.yml
+│   ├── qpid-deployment.yml
+│   ├── qpid-pvc.yml
+│   ├── qpid-svc.yml
+│   ├── routing-configurer-deployment.yml
+│   ├── server-deployment.yml
+│   └── server-svc.yml
+└── values.yaml
+```
+
+The files located under `/templates` are as parameterized as possible. Helm injects the values from the `deployment-values.yml` into the variables. 
+
+For example, the variable `{{ .Values.self.control_channel_port }}` would be filled with the value located at
+```yaml
+self:
+  control_channel_port: 443
+```
+in the `deployment-values.yml` file. If a value for a given template variable is not supplied by the `deployment-values.yml`, Helm uses the file with default values to try to resolve the variables. It is the file `values.yml` located at `/helm/interchange/.
+
+### Deploying the Basic Interface Interchange
+
+TODO
+
+
+## Deploying the Advanced Interface Interchange
 
 
 ### Deploying using Helm
