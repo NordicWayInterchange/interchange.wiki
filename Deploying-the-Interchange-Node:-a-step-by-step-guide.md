@@ -132,7 +132,7 @@ ixn-prod-qpid-86d55779cb-pfbdm         1/1    Running  0         203d
 # The Federated Interchange Node
 
 ### The Advanced Values file
-This is an example of the values file use for the federated Interchagne Node.
+This is an example of the values file use for the federated Interchange Node.
 
 `federated-values.yaml`:
 ```yaml
