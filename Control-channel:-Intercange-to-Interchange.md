@@ -17,7 +17,7 @@ Happens when a node discovers a new neighbour through a DNS lookup. An interchan
 ![Capability Exchange](https://raw.githubusercontent.com/NordicWayInterchange/interchange/federation-master/diagrams/capability_exchange.png)
 
 ### 2) Subscription Request
-After a successful capability exchange, a node can calculate its subscription to another node by finding the intersection of the local service provider subscriptions and the neighbouring node's capabilities. This intersection is the subscription request that the node posts to its neighbour. The neighbour responds with the same subscription request, but each subscription has a path and a status in addition to the selector. 
+After a successful capability exchange, a node can calculate its subscription to another node by finding the intersection of the local service provider subscriptions and the neighbouring node's capabilities. This intersection is the subscription request that the node posts to its neighbour. The neighbour responds with the same subscription request, but each subscription has a path (used in step 3) and a status in addition to the selector. 
 
 ![Subscription Request](https://github.com/NordicWayInterchange/interchange/blob/federation-master/diagrams/subscription_request.png)
 
