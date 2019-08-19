@@ -141,6 +141,8 @@ self:
   domain_name: itsinterchange.eu
   tls_secret_name: qpid
   control_channel_port: 443
+  secure_message_channel_port: 5671
+  message_channel_port: 5672
   key_store: local.itsinterchange.eu.p12
   key_store_password: secret
   trust_store: truststore.jks
@@ -153,6 +155,7 @@ qpid:
     tag: fed_latest
   expose_amqps: true
   tls_secret_name: qpid
+  gui_port: 8080
   server_private_key_file: local.itsinterchange.eu.key
   server_certificate_file: local.itsinterchange.eu.crt
   ca_certificate_file: ca.itsinterchange.eu.crt
