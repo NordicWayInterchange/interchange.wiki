@@ -34,9 +34,9 @@
       * [Neighbour Discoverer](https://github.com/NordicWayInterchange/interchange/wiki/Neighbour-Discoverer)
       * [Neighbour Server](https://github.com/NordicWayInterchange/interchange/wiki/Neighbour-Server)
 
-   * [Federation protocol: Interchange to Interchange control channel](https://github.com/NordicWayInterchange/interchange/wiki/Control-channel:-Intercange-to-Interchange)
-   * [Federated System Test](https://github.com/NordicWayInterchange/interchange/wiki/Federated-system-test)
-   * [Persistent Queues in Kubernetes](https://github.com/NordicWayInterchange/interchange/wiki/Persistent-queues-in-Kubernetes)
+   2) [Federation protocol: Interchange to Interchange control channel](https://github.com/NordicWayInterchange/interchange/wiki/Control-channel:-Intercange-to-Interchange)
+   3) [Federated System Test](https://github.com/NordicWayInterchange/interchange/wiki/Federated-system-test)
+   4) [Persistent Queues in Kubernetes](https://github.com/NordicWayInterchange/interchange/wiki/Persistent-queues-in-Kubernetes)
 
    
    
