@@ -30,8 +30,9 @@
 
 * The Federated Interchange
 
-   1) [The Federated Interchange Node Components](https://github.com/NordicWayInterchange/interchange/wiki/The-Federated-Interchange-Node-Components)
+   1) [Components of the Federated Interchange Node](https://github.com/NordicWayInterchange/interchange/wiki/The-Federated-Interchange-Node-Components)
       * [Neighbour Discoverer](https://github.com/NordicWayInterchange/interchange/wiki/Neighbour-Discoverer)
+      * [Neighbour Server](https://github.com/NordicWayInterchange/interchange/wiki/Neighbour-Server)
 
    * [Federation protocol: Interchange to Interchange control channel](https://github.com/NordicWayInterchange/interchange/wiki/Control-channel:-Intercange-to-Interchange)
    * [Federated System Test](https://github.com/NordicWayInterchange/interchange/wiki/Federated-system-test)
