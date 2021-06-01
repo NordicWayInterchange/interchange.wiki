@@ -1,10 +1,11 @@
 ### Introduction
 
-In order to deploy the Interchange Node to the cloud, making it available for testing and use, we used Helm and Kubernetes with Google Cloud.
+We maintain two versions of the interchange: 
+ * The basic interchange, which is a cut-down version that only supports messaging between "users" (Service Providers in Interchange parlance), and requires a good deal of manual operation and setup of queues in order to use in an efficient way.
+ * The federated interchange which supports discovery of Interchanges in a domain and automatic setup of routing between interchanges and their Service Providers.
 
-As of August 2019, we have two nodes running in the cloud. One node runs the basic interface and was an important milestone on the way to developing the federated interchange. The second node runs the advanced interface, and is ready for testing in a federated interchange network. There is still some work left to do on this node, especially when it comes to dynamically updating the network as capabilities and subscriptions change, but the basic functionality is already present. 
 
-Both nodes have their components running in containers, managed by Kubernetes. We have used Helm to manage the Kubernetes deployment.
+
 
 :heavy_exclamation_mark: _In order for a federated interchange node to perform a subscription request with another node in the interchange network, it needs to have some Service Providers with subscriptions defined in the database. We are currently (August 2019) working on a REST api for the Service Providers where they can add or remove subscriptions and capabilities, that will automatically update the database and trigger capability posts and new subscription requests. Until this is finished, the Service Providers in the database must be added manually. For the system test we did using docker containers, we containerized the module `test-data-helpers` to fill the databases before the node started. See the docker compose file `systemtest.yml` for an example of this._
 
