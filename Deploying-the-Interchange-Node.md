@@ -4,12 +4,16 @@ We maintain two versions of the interchange:
  * The basic interchange, which is a cut-down version that only supports messaging between "users" (Service Providers in Interchange parlance), and requires a good deal of manual operation and setup of queues in order to use in an efficient way.
  * The federated interchange which supports discovery of Interchanges in a domain and automatic setup of routing between interchanges and their Service Providers.
 
+## Architectural Overview
+A set of interchanges that cooperate does so under a DNS domain name, call this the "Cluster Domain". An interchange that wants to exist under a Cluster Domain needs to talk to the domain owner, and get their control channel registered in the Cluster Domain as SRV keys. The interchange can be registered as any domain name.
+
+Trust in the interchange network is done through a hierarchy of signed certificates, where the server certificate of an interchange needs to be signed by the Cluster Domain owner. The server certificate must be able to work as a CA as well, as Service Providers's certificates need to be signed by the server certificate.
+
+A large portion of setting up an interchange node consists of getting keys for the cluster domain, the interchange node(s) and the service provider(s).
 
 
 
-:heavy_exclamation_mark: _In order for a federated interchange node to perform a subscription request with another node in the interchange network, it needs to have some Service Providers with subscriptions defined in the database. We are currently (August 2019) working on a REST api for the Service Providers where they can add or remove subscriptions and capabilities, that will automatically update the database and trigger capability posts and new subscription requests. Until this is finished, the Service Providers in the database must be added manually. For the system test we did using docker containers, we containerized the module `test-data-helpers` to fill the databases before the node started. See the docker compose file `systemtest.yml` for an example of this._
-
-:heavy_exclamation_mark: We are also working on setting up a public container registry for already built versions of the Nordic Way component images. As a part of a CI pipeline, images that passes some sort of system test would be uploaded here. The Helm charts depend on built images from a container registry.
+:heavy_exclamation_mark: _We are in the process of making the generation and provisioning of keys and certificates more stream-lined for test purposes. However, for a production setting, one would probably use keys generated or/and managed by some kind of key service to ensure secure storage and management of keys._
 
 
 ### Helm Charts and Templates
